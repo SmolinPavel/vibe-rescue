@@ -21,10 +21,32 @@ export function validateContact(values: ContactValues): ContactErrors {
   }
 
   if (!values.message.trim()) {
-    errors.message = "Describe what's going wrong.";
+    errors.message = "Describe what’s going wrong.";
   } else if (values.message.trim().length < MIN_MESSAGE_LENGTH) {
     errors.message = "Add a little more detail. A sentence or two is enough.";
   }
 
   return errors;
+}
+
+/** Builds the email a visitor sends from their own email app. */
+export function composeEmail(values: ContactValues, serviceName: string) {
+  return {
+    subject: `Vibe Rescue: ${serviceName}`,
+    body: [
+      values.message.trim(),
+      "",
+      `Service: ${serviceName}`,
+      `Name: ${values.name.trim()}`,
+      `Reply to: ${values.email.trim()}`,
+    ].join("\n"),
+  };
+}
+
+export function mailtoLink(
+  to: string,
+  { subject, body }: { subject: string; body: string },
+) {
+  const encodedBody = encodeURIComponent(body.replace(/\n/g, "\r\n"));
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodedBody}`;
 }

@@ -1,32 +1,47 @@
-import { steps } from "@/content/process";
+import { accessTips, steps } from "@/content/process";
 
 export function Process() {
   return (
     <section
       id="process"
       aria-labelledby="process-title"
-      className="pb-20 lg:pb-32"
+      className="py-20 lg:py-32"
     >
-      <div className="shell">
-        <h2 id="process-title" className="section-title max-w-[18ch]">
-          What happens after you write to me
-        </h2>
-        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-          {steps.map(({ title, body }, index) => (
-            <li key={title}>
-              <span
-                aria-hidden="true"
-                className="flex size-12 items-center justify-center rounded-full bg-buoy text-xl font-extrabold"
-              >
-                {index + 1}
-              </span>
-              <h3 className="mt-5 text-xl font-extrabold leading-snug tracking-tight">
-                {title}
-              </h3>
-              <p className="mt-2 max-w-[44ch] text-slate">{body}</p>
-            </li>
-          ))}
-        </ol>
+      <div className="shell grid gap-16 lg:grid-cols-[5fr_6fr] lg:gap-24">
+        <div>
+          <h2
+            id="process-title"
+            className="display text-[clamp(1.875rem,3.4vw,2.75rem)]"
+          >
+            How it works
+          </h2>
+          <ol className="mt-8 space-y-7">
+            {steps.map(({ title, body }) => (
+              <li key={title}>
+                <h3 className="text-xl font-bold leading-snug">{title}</h3>
+                <p className="mt-1 max-w-[46ch] text-lg text-muted">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="rounded-xl bg-butter p-6 sm:p-10">
+          <h2 className="display text-[clamp(1.875rem,3.4vw,2.75rem)]">
+            Before you let any engineer in, me included
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-lg">
+            Handing over a live app is a big step. Four habits keep you in
+            control of it.
+          </p>
+          <ul className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+            {accessTips.map(({ title, body }) => (
+              <li key={title}>
+                <h3 className="font-bold leading-snug">{title}</h3>
+                <p className="mt-1.5">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -1,35 +1,40 @@
 import { navigation, site } from "@/content/site";
 import { ButtonLink } from "./button-link";
-import { Lifebuoy } from "./lifebuoy";
+import { BrandMark } from "./icons";
 
 export function SiteHeader() {
   return (
-    <header className="bg-buoy">
-      <div className="shell flex items-center justify-between gap-6 py-5">
+    <header className="sticky top-0 z-40 bg-butter">
+      <div className="shell flex items-center justify-between gap-3 py-3">
         <a
           href="#main"
-          className="flex items-center gap-2.5 whitespace-nowrap text-xl font-extrabold tracking-tight"
+          className="flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-lg font-bold tracking-tight sm:text-xl"
         >
-          <Lifebuoy className="size-8 shrink-0" />
+          <BrandMark className="size-7 shrink-0 max-[24rem]:hidden" />
           {site.name}
         </a>
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-7 text-base font-semibold">
-            {navigation.map(({ label, href }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="py-2 decoration-2 underline-offset-4 hover:underline"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <ButtonLink href="#contact" className="whitespace-nowrap text-base">
-          Get help
-        </ButtonLink>
+        <div className="flex items-center gap-8">
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex gap-6 font-medium">
+              {navigation.map(({ label, href }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="inline-flex min-h-11 items-center decoration-2 hover:underline"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ButtonLink
+            href="#contact"
+            className="min-h-11! whitespace-nowrap px-3! py-2! text-sm sm:px-4! sm:text-[0.9375rem]"
+          >
+            {site.callToAction}
+          </ButtonLink>
+        </div>
       </div>
     </header>
   );

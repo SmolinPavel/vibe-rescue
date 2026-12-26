@@ -13,17 +13,17 @@ export default function HomePage() {
     <>
       <a
         href="#main"
-        className="surface-dark sr-only z-10 rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-5 focus:py-3"
+        className="surface-sea sr-only z-50 rounded-lg px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-5 focus:py-3"
       >
         Skip to content
       </a>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <About />
         <Problems />
         <Services />
         <Process />
-        <About />
         <Faq />
         <Contact />
       </main>

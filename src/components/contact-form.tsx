@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { serviceHash, services } from "@/content/services";
 import {
+  composeEmail,
   contactFields,
+  mailtoLink,
   validateContact,
   type ContactErrors,
   type ContactField,
@@ -11,10 +14,39 @@ import {
 
 const emptyForm: ContactValues = { name: "", email: "", message: "" };
 
+const UNDECIDED = "Not sure yet";
+const serviceOptions = [
+  { id: "ask-undecided", name: UNDECIDED },
+  ...services.map(({ id, name }) => ({ id: serviceHash(id), name })),
+];
+
+type CopyState = "idle" | "copied" | "failed";
+
+const copyLabels: Record<CopyState, string> = {
+  idle: "Copy message",
+  copied: "Copied",
+  failed: "Couldn’t copy. Select the text above instead.",
+};
+
 export function ContactForm({ email }: { email: string }) {
   const [values, setValues] = useState(emptyForm);
+  const [service, setService] = useState(UNDECIDED);
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [showNotice, setShowNotice] = useState(false);
+  const [isComposed, setIsComposed] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>("idle");
+
+  // "Ask about this" links point at a service's radio button, so the browser
+  // scrolls here and this selects it.
+  useEffect(() => {
+    function selectFromHash() {
+      const id = window.location.hash.slice(1);
+      const option = serviceOptions.find((item) => item.id === id);
+      if (option) setService(option.name);
+    }
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => window.removeEventListener("hashchange", selectFromHash);
+  }, []);
 
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -22,7 +54,7 @@ export function ContactForm({ email }: { email: string }) {
     const field = event.target.name as ContactField;
     const next = { ...values, [field]: event.target.value };
     setValues(next);
-    setShowNotice(false);
+    setIsComposed(false);
 
     // Clear or update an error while it's being corrected, but never add new ones mid-typing.
     if (errors[field]) {
@@ -37,15 +69,26 @@ export function ContactForm({ email }: { email: string }) {
 
     const firstInvalid = contactFields.find((field) => nextErrors[field]);
     if (firstInvalid) {
-      setShowNotice(false);
       event.currentTarget
         .querySelector<HTMLElement>(`[name="${firstInvalid}"]`)
         ?.focus();
       return;
     }
 
-    // TODO: send `values` to the contact backend once it exists.
-    setShowNotice(true);
+    // TODO: replace with a request once the contact backend exists.
+    setIsComposed(true);
+    setCopyState("idle");
+    window.location.assign(mailtoLink(email, composeEmail(values, service)));
+  }
+
+  async function copyMessage() {
+    const { subject, body } = composeEmail(values, service);
+    try {
+      await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
   }
 
   const controlProps = (field: ContactField) => ({
@@ -57,7 +100,7 @@ export function ContactForm({ email }: { email: string }) {
     "aria-invalid": Boolean(errors[field]),
     "aria-describedby": errors[field] ? `${field}-error` : undefined,
     className:
-      "mt-2 block w-full rounded-xl border-2 border-slate bg-white px-4 py-3 text-lg leading-normal placeholder:text-slate aria-invalid:border-alert",
+      "mt-2 block w-full rounded-lg border-2 border-muted/60 bg-white px-4 py-3 leading-normal transition-colors placeholder:text-muted hover:border-muted aria-invalid:border-problem",
   });
 
   return (
@@ -67,37 +110,80 @@ export function ContactForm({ email }: { email: string }) {
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="contact-title"
-      className="space-y-6 self-start rounded-3xl bg-white p-6 sm:p-10"
+      className="space-y-6 self-start rounded-xl bg-white p-5 sm:p-9"
     >
-      <Field name="name" label="Your name" error={errors.name}>
-        <input type="text" autoComplete="name" {...controlProps("name")} />
-      </Field>
-      <Field name="email" label="Email" error={errors.email}>
-        <input type="email" autoComplete="email" {...controlProps("email")} />
-      </Field>
-      <Field name="message" label="What's going wrong?" error={errors.message}>
+      <fieldset>
+        <legend className="font-semibold">What do you need?</legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {serviceOptions.map(({ id, name }) => (
+            <label
+              key={id}
+              className="relative flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-muted/40 px-3.5 text-[0.9375rem] font-medium transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink"
+            >
+              <input
+                id={id}
+                type="radio"
+                name="service"
+                value={name}
+                checked={service === name}
+                onChange={() => {
+                  setService(name);
+                  setIsComposed(false);
+                }}
+                className="absolute inset-0 scroll-mt-48 cursor-pointer appearance-none outline-none"
+              />
+              {name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field name="name" label="Your name" error={errors.name}>
+          <input type="text" autoComplete="name" {...controlProps("name")} />
+        </Field>
+        <Field name="email" label="Email" error={errors.email}>
+          <input type="email" autoComplete="email" {...controlProps("email")} />
+        </Field>
+      </div>
+
+      <Field name="message" label="What’s going wrong?" error={errors.message}>
         <textarea
           rows={6}
-          placeholder="I built a booking app in Lovable. Payments work in test mode, but..."
+          placeholder="I built a booking app in Lovable. Payments work in test mode, but…"
           {...controlProps("message")}
         />
       </Field>
-      <button
-        type="submit"
-        className="min-h-13 w-full cursor-pointer rounded-full bg-hull px-6 py-3 font-bold text-white transition-colors hover:bg-hull-soft"
-      >
-        Send message
-      </button>
+
+      <div>
+        <button
+          type="submit"
+          className="min-h-13 w-full cursor-pointer rounded-lg bg-ink px-6 py-3 font-semibold text-white transition-colors hover:bg-ink-soft"
+        >
+          Continue in your email app
+        </button>
+        <p className="mt-3 text-[0.9375rem] text-muted">
+          This opens an email to me with your answers filled in. Nothing is sent
+          until you press send there.
+        </p>
+      </div>
+
       <div role="status">
-        {showNotice && (
-          <p className="rounded-xl bg-fog p-4 text-base leading-normal">
-            <strong>Your message was not sent.</strong> This form isn&apos;t
-            connected yet. Please copy your message and email it to{" "}
-            <a href={`mailto:${email}`} className="font-bold underline">
-              {email}
-            </a>
-            .
-          </p>
+        {isComposed && (
+          <div className="rounded-lg bg-sky p-4 sm:p-5">
+            <p className="font-semibold">Didn’t your email app open?</p>
+            <p className="mt-1">
+              Copy your message and send it to{" "}
+              <strong className="font-semibold">{email}</strong>.
+            </p>
+            <button
+              type="button"
+              onClick={copyMessage}
+              className="mt-3 min-h-11 cursor-pointer rounded-lg border-2 border-ink px-4 font-semibold transition-colors hover:bg-ink hover:text-white"
+            >
+              {copyLabels[copyState]}
+            </button>
+          </div>
         )}
       </div>
     </form>
@@ -114,14 +200,14 @@ type FieldProps = {
 function Field({ name, label, error, children }: FieldProps) {
   return (
     <div>
-      <label htmlFor={name} className="font-bold">
+      <label htmlFor={name} className="font-semibold">
         {label}
       </label>
       {children}
       {error && (
         <p
           id={`${name}-error`}
-          className="mt-2 text-base font-semibold leading-snug text-alert"
+          className="mt-2 text-[0.9375rem] font-medium leading-snug text-problem"
         >
           {error}
         </p>

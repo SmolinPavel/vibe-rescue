@@ -8,8 +8,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const archivo = await readFile(
-    join(process.cwd(), "assets/fonts/Archivo-ExtraBold.ttf"),
+  const besley = await readFile(
+    join(process.cwd(), "assets/fonts/Besley-SemiBold.ttf"),
   );
 
   return new ImageResponse(
@@ -21,9 +21,9 @@ export default async function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 72,
-        color: "#0b1a3b",
-        background: "#ff5f1f",
-        fontFamily: "Archivo",
+        color: "#0f303a",
+        background: "#f5cf66",
+        fontFamily: "Besley",
       }}
     >
       <div style={{ fontSize: 44 }}>{site.name}</div>
@@ -31,7 +31,7 @@ export default async function OpenGraphImage() {
         style={{
           display: "flex",
           flexDirection: "column",
-          fontSize: 104,
+          fontSize: 92,
           letterSpacing: -3,
           lineHeight: 1.05,
         }}
@@ -41,6 +41,6 @@ export default async function OpenGraphImage() {
         ))}
       </div>
     </div>,
-    { ...size, fonts: [{ name: "Archivo", data: archivo, weight: 800 }] },
+    { ...size, fonts: [{ name: "Besley", data: besley, weight: 600 }] },
   );
 }

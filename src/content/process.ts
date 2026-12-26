@@ -1,18 +1,34 @@
 export const steps = [
   {
-    title: "You describe the problem",
-    body: "Plain English is fine. Tell me what the app does, which tool you built it with, and where it's stuck.",
+    title: "You describe it",
+    body: "What the app does, what you built it with, and what’s going wrong. Plain English is exactly right.",
   },
   {
-    title: "We agree on scope and price",
-    body: "I ask questions, suggest the service that fits, and tell you what it will cost. If you need less than you think, I'll say so.",
+    title: "We pick the right service",
+    body: "I ask what I need to know, and we settle on what to look at and which service fits.",
   },
   {
-    title: "I do the work",
-    body: "You give me access to what the job needs. I work on your existing code and explain what I find without the jargon.",
+    title: "I get to work",
+    body: "I investigate, review, fix, or launch, starting from the code you already have.",
+  },
+] as const;
+
+/** General advice that holds for any engineer, not a promise of specific terms. */
+export const accessTips = [
+  {
+    title: "Invite, don’t share passwords",
+    body: "Most services let you add a person to a project. That way you can see who has access.",
   },
   {
-    title: "You get it back, explained",
-    body: "I walk you through what changed, what to watch, and what to do next, so you can keep building.",
+    title: "Keep every account in your name",
+    body: "Your code, domain, database, payments, and app store listings should belong to you.",
+  },
+  {
+    title: "Take a backup first",
+    body: "Have a copy of your code and your data from before anyone changes anything.",
+  },
+  {
+    title: "Remove access when it’s done",
+    body: "Take the person off the project, and replace any secret keys you had to share.",
   },
 ] as const;

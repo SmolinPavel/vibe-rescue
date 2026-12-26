@@ -47,14 +47,14 @@ Constraints:
 - All website content is in English.
 - The brand name, prices, and service information must stay easy to edit.
 - The repository is public. It must never contain secrets.
-- The contact form collects name, email, and a description of the problem. It validates in the browser and sends nothing yet. It must not simulate a successful submission.
+- The contact form collects name, email, and a description of the problem. It also lets visitors pick a service. It has no backend: a valid form opens a prefilled email in the visitor's own email app, with a copy option as a fallback. It must not simulate a successful submission.
 - Form backend, analytics, payments, and deployment are separate later stages. No database, authentication, or paid external services for now.
 
 Open decisions:
 
 - Domain. Do not hardcode a production URL.
 - Contact address. The site uses `hello@pavelsmolin.com`, taken from pavelsmolin.com; trycouncil.app lists `contact@pavelsmolin.com`.
-- These working commitments appear in the current site copy but Pavel has not confirmed them. Do not repeat or strengthen them until he does:
+- Pavel has not confirmed these working commitments, so the redesign left them out. Do not add them to the copy until he does:
   - Scope and price are agreed before work starts.
   - Clients are told when a smaller service would do, and rebuilds are not the default.
   - Work ends with a plain-English walkthrough.
@@ -72,8 +72,10 @@ Open decisions:
 - More than 10 years of professional experience building web and mobile applications.
 - Council AI Advisors, live at https://trycouncil.app, on the [App Store](https://apps.apple.com/app/id6784797158), and on [Google Play](https://play.google.com/store/apps/details?id=com.isingwithaz.council).
 - Personal site: https://pavelsmolin.com
+- Portrait of Pavel, from pavelsmolin.com: `src/assets/pavel-smolin.jpg` and `src/assets/pavel-smolin-face.jpg` (cropped only).
+- Council app screens, from its App Store listing: `src/assets/council-*.webp` (cropped to the phone only).
 
-Not available, and not to be invented: testimonials, client logos, client projects, case studies, revenue figures, statistics. There is also no photo of Pavel in the repository. The booking app in the hero is fictional and labeled as made up.
+Not available, and not to be invented: testimonials, client logos, client projects, case studies, revenue figures, statistics. The booking app in the hero is fictional and labeled as made up.
 
 ## Product Principles
 

@@ -1,11 +1,12 @@
-import { expertise } from "@/content/about";
+import Image from "next/image";
+import councilAsk from "@/assets/council-ask.webp";
+import councilConsensus from "@/assets/council-consensus.webp";
+import councilVerdict from "@/assets/council-verdict.webp";
+import { capabilities } from "@/content/capabilities";
 import { site } from "@/content/site";
 
-const linkStyles =
-  "font-bold underline decoration-buoy decoration-2 underline-offset-4 hover:decoration-4";
-
 const productLinks = [
-  { label: "Web", href: site.product.website },
+  { label: "Try it on the web", href: site.product.website },
   { label: "App Store", href: site.product.appStore },
   { label: "Google Play", href: site.product.googlePlay },
 ];
@@ -15,71 +16,79 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="surface-dark py-20 lg:py-32"
+      className="surface-sea overflow-hidden"
     >
-      <div className="shell grid gap-14 lg:grid-cols-[6fr_5fr] lg:gap-20">
-        <div>
-          <h2 id="about-title" className="section-title max-w-[14ch]">
-            You&apos;ll be working with me, not an agency
+      <div className="shell grid gap-x-12 lg:grid-cols-[1fr_1.1fr] xl:gap-x-20">
+        <div className="pt-20 lg:py-28">
+          <h2
+            id="about-title"
+            className="display text-[clamp(2.125rem,4.4vw,3.75rem)]"
+          >
+            I’ve taken my own app all the way to launch
           </h2>
-          <div className="mt-8 max-w-[56ch] space-y-5 text-xl leading-relaxed text-mist">
+          <div className="mt-7 max-w-[52ch] space-y-4 text-lg text-foam">
             <p>
-              I&apos;m Pavel Smolin. I&apos;ve been building web and mobile
-              applications professionally for more than 10 years.
+              <strong className="font-semibold text-white">
+                {site.product.name}
+              </strong>{" "}
+              asks several AI models the same question, then turns their answers
+              into one recommendation. I built it and launched it on my own, on
+              iOS, Android, and the web.
             </p>
             <p>
-              I also build with AI, so I won&apos;t lecture you for using it.
-              You got an idea into working software, and that counts. I bring
-              the part that comes after: finding out why it breaks and getting
-              it ready for people who aren&apos;t you.
+              So I know what sits between a working prototype and a live
+              product. You won’t get a lecture for building yours with AI.
             </p>
           </div>
-          <p className="mt-8">
-            <a href={site.owner.website} className={linkStyles}>
-              More about me at pavelsmolin.com
-            </a>
-          </p>
+          <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-1">
+            {productLinks.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="text-link inline-flex min-h-11 items-center decoration-butter"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="space-y-12">
-          <div className="rounded-3xl bg-buoy p-6 text-hull [--focus-ring:var(--color-hull)] sm:p-8">
-            <h3 className="text-2xl font-extrabold leading-tight tracking-tight">
-              I&apos;ve shipped my own, too
-            </h3>
-            <p className="mt-3 font-medium">
-              I built and launched {site.product.name} on my own, on iOS,
-              Android, and the web. It&apos;s live, so you can judge the work
-              for yourself.
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-              {productLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    aria-label={`${site.product.name}: ${label}`}
-                    className="inline-block py-1 font-bold underline decoration-2 underline-offset-4 hover:decoration-4"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="relative mx-auto mt-12 flex h-[24rem] w-full max-w-[34rem] justify-center sm:h-[34rem] lg:mt-0 lg:h-auto lg:min-h-[38rem] lg:max-w-none">
+          <Image
+            src={councilAsk}
+            alt="Council’s start screen, where you ask a question"
+            sizes="(min-width: 64rem) 17rem, 45vw"
+            className="absolute left-0 top-16 w-[44%] lg:top-36"
+          />
+          <Image
+            src={councilConsensus}
+            alt="Council showing where the AI models agree and where they split"
+            sizes="(min-width: 64rem) 17rem, 45vw"
+            className="absolute right-0 top-16 w-[44%] lg:top-36"
+          />
+          <Image
+            src={councilVerdict}
+            alt="Council’s final recommendation"
+            sizes="(min-width: 64rem) 20rem, 52vw"
+            className="absolute top-0 w-[50%] drop-shadow-[0_18px_30px_rgb(0_0_0/0.45)] lg:top-20"
+          />
+        </div>
+      </div>
 
-          <div>
-            <h3 className="text-xl font-bold">What I work with</h3>
-            <dl className="mt-4">
-              {expertise.map(({ area, detail }) => (
-                <div
-                  key={area}
-                  className="grid gap-x-6 border-t border-white/20 py-3 sm:grid-cols-[11rem_1fr]"
-                >
-                  <dt className="font-bold">{area}</dt>
-                  <dd className="text-mist">{detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      <div className="relative bg-ink-soft py-12 lg:py-14">
+        <div className="shell">
+          <h3 className="text-lg font-semibold">
+            What I’ve worked with in 10+ years of building web and mobile apps
+          </h3>
+          <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+            {capabilities.map(({ area, detail }) => (
+              <div key={area}>
+                <dt className="font-semibold text-butter">{area}</dt>
+                <dd className="text-[0.9375rem] text-foam">{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

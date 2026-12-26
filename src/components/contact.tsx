@@ -1,36 +1,44 @@
+import Image from "next/image";
+import face from "@/assets/pavel-smolin-face.jpg";
 import { site } from "@/content/site";
 import { ContactForm } from "./contact-form";
-import { Lifebuoy } from "./lifebuoy";
 
 export function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative overflow-hidden bg-buoy py-20 lg:py-32"
+      className="bg-butter py-20 lg:py-28"
     >
-      <Lifebuoy
-        className="absolute -bottom-56 -left-40 hidden size-[34rem] text-white lg:block"
-        bandClassName="stroke-hull"
-      />
-      <div className="shell relative grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="lg:pb-80">
-          <h2 id="contact-title" className="section-title">
-            Tell me where it&apos;s stuck
+      <div className="shell grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-20">
+        <div>
+          <h2
+            id="contact-title"
+            className="display text-[clamp(2.5rem,6vw,5rem)]"
+          >
+            {site.callToAction}
           </h2>
-          <p className="mt-6 max-w-[42ch] text-xl font-medium leading-relaxed">
-            You don&apos;t need the right technical words. What does your app
-            do, what did you build it with, and what&apos;s going wrong?
+          <p className="mt-6 max-w-[40ch] text-xl leading-normal">
+            What does your app do? What did you build it with? What goes wrong,
+            and when? That’s all I need to start.
           </p>
-          <p className="mt-6 font-medium">
-            Prefer email?{" "}
-            <a
-              href={`mailto:${site.email}`}
-              className="font-bold underline decoration-2 underline-offset-4 hover:decoration-4"
-            >
-              {site.email}
-            </a>
-          </p>
+          <div className="mt-8 flex items-center gap-4 lg:mt-12">
+            <Image
+              src={face}
+              alt="Pavel Smolin"
+              sizes="6rem"
+              className="size-20 shrink-0 rounded-xl lg:size-24"
+            />
+            <p>
+              Your message goes to me, Pavel. You can also write to{" "}
+              <a
+                href={`mailto:${site.email}`}
+                className="text-link inline-flex min-h-11 items-center"
+              >
+                {site.email}
+              </a>
+            </p>
+          </div>
         </div>
         <ContactForm email={site.email} />
       </div>

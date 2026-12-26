@@ -1,63 +1,100 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
+/*
+ * Colors come from Pavel's portrait: butter sweater, deep water, pale sky.
+ * Red marks a problem and green marks a fix. Neither is ever decoration.
+ */
 @theme {
-  --color-buoy: #ff5f1f;
-  --color-buoy-light: #ff8552;
-  --color-hull: #0b1a3b;
-  --color-hull-soft: #1a2b52;
-  --color-slate: #475373;
-  --color-fog: #e8edf2;
-  --color-mist: #b9c4d9;
-  --color-alert: #b3261e;
+  --color-butter: #f5cf66;
+  --color-butter-light: #fbe3a1;
+  --color-ink: #0f303a;
+  --color-ink-soft: #1d4753;
+  --color-sea: #0d3440;
+  --color-sky: #dfecf2;
+  --color-muted: #47616a;
+  --color-foam: #b9d0d8;
+  --color-problem: #bf3219;
+  --color-problem-tint: #fdebe6;
+  --color-fixed: #126b4b;
+  --color-fixed-tint: #e0f3ea;
 
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  /* Tidepool, the example app, has its own identity. */
+  --color-tide: #1c66a8;
+  --color-tide-tint: #e9f3fb;
+
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-besley), Georgia, serif;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pin: pin 0.7s var(--ease-settle) backwards;
 }
 
-:root {
-  --focus-ring: var(--color-hull);
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(-1.25rem) scale(1.35);
+  }
 }
 
-html {
-  color: var(--color-hull);
-  background: white;
-  -webkit-text-size-adjust: 100%;
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: white;
+    accent-color: var(--color-ink);
+    caret-color: var(--color-problem);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :root {
+    --focus-ring: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: var(--color-ink);
+    background: var(--color-butter);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
 }
 
-:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
-::selection {
-  color: var(--color-hull);
-  background: var(--color-buoy-light);
-}
-
-/* Use on any navy surface so the focus ring stays visible. */
-@utility surface-dark {
-  --focus-ring: white;
+/* Use on any dark surface so the focus ring stays visible. */
+@utility surface-sea {
+  --focus-ring: var(--color-butter);
   color: white;
-  background-color: var(--color-hull);
+  background-color: var(--color-sea);
 }
 
-/* Heavy, slightly narrow Archivo, like lettering on a lifeboat hull. */
-@utility font-display {
-  font-weight: 800;
-  font-stretch: 92%;
-  letter-spacing: -0.025em;
-  line-height: 1.02;
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
   text-wrap: balance;
-}
-
-@utility section-title {
-  @apply font-display text-[clamp(2.125rem,4.6vw,3.75rem)];
 }
 
 @utility shell {
   width: 100%;
-  max-width: 80rem;
+  max-width: 82rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility text-link {
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -70,6 +107,8 @@ html {
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }

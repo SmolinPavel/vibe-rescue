@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Besley, Onest } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-});
+const besley = Besley({ subsets: ["latin"], variable: "--font-besley" });
+const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
 
 const title = `${site.name} | ${site.tagline.join(" ")}`;
 
@@ -35,15 +32,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ff5f1f",
+  themeColor: "#f5cf66",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
-      <body className="font-sans text-lg leading-relaxed antialiased">
+    <html
+      lang="en"
+      className={`${besley.variable} ${onest.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <body className="font-sans text-[1.0625rem] leading-relaxed antialiased">
         {children}
       </body>
     </html>

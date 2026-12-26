@@ -50,22 +50,24 @@ Copy lives in `src/content`, separate from the components:
 | `site.ts`       | Brand name, tagline, contact email, links         |
 | `services.ts`   | Services, descriptions, prices                    |
 | `problems.ts`   | Problems section                                  |
-| `process.ts`    | How the engagement works                          |
-| `about.ts`      | Areas of expertise                                |
+| `process.ts`    | How it works, and the access advice               |
+| `capabilities.ts` | Areas of expertise                              |
 | `faq.ts`        | Questions and answers                             |
 | `inspection.ts` | Example app in the hero                           |
 
 Section headings and introductions sit in their components. Colors and shared
-type styles are defined in `src/app/globals.css`.
+type styles are defined in `src/app/globals.css`. [PRODUCT.md](PRODUCT.md) records
+the business facts and [DESIGN.md](DESIGN.md) explains the design system.
 
 ## Project structure
 
 ```text
 assets/fonts/    Font used to render the Open Graph image
 src/app/         Layout, page, global styles, icon, Open Graph image
+src/assets/      Portrait and product screenshots
 src/components/  Page sections and shared components
 src/content/     Editable site content
-src/lib/         Contact form validation
+src/lib/         Contact form validation and email composition
 ```
 
 Sections are Server Components. Only the hero example and the contact form run
@@ -73,6 +75,6 @@ as Client Components.
 
 ## Status
 
-The contact form validates input in the browser but does not send anything yet.
-The form backend, analytics, payments, and deployment are planned as separate
-stages.
+The contact form has no backend yet. It validates input, then opens an email with
+the answers filled in, which the visitor sends from their own email app. The form
+backend, analytics, payments, and deployment are planned as separate stages.

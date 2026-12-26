@@ -1,32 +1,37 @@
-export const problems = [
+type Problem = { symptom: string; diagnosis: string };
+
+export const commonProblems: Problem[] = [
   {
     symptom: "Every AI fix breaks something else",
     diagnosis:
-      "The app has outgrown what the tool can keep in view, and nothing checks the parts that already worked. I find the root cause, fix it once, and add tests around it so it stays fixed.",
+      "The app has outgrown what the tool can keep in view, and nothing checks the parts that already worked. I look for the root cause first, then add tests around it so the next change is safer.",
   },
   {
-    symptom: "It works in the preview but not on your domain",
+    symptom: "It works in the preview, but not on your domain",
     diagnosis:
-      "Usually a setting that only exists inside the builder: an environment variable, a login redirect, a database connection. I get the live version configured properly.",
+      "Often a setting only exists inside the builder: a secret key, a login address, a database connection. I find what’s missing and set up the live version properly.",
+  },
+];
+
+export const moreProblems: Problem[] = [
+  {
+    symptom: "Customers pay and don’t get access",
+    diagnosis:
+      "The charge goes through, but your app misses the message that says so.",
   },
   {
-    symptom: "Customers pay and don't get access",
+    symptom: "People can see each other’s data",
     diagnosis:
-      "The payment provider confirms the charge, but your app misses the message or handles it wrong. I repair that connection and cover the cases where it fails halfway.",
+      "The screens hide it and the database doesn’t. Access rules were skipped or switched off.",
   },
   {
-    symptom: "One user can see another user's data",
+    symptom: "The App Store said no",
     diagnosis:
-      "The screens hide it, but the database doesn't. This is common when access rules were skipped or switched off to make an error go away. I put the rules where they can't be bypassed.",
+      "Often it’s account deletion, in-app purchases, permissions, or privacy details.",
   },
   {
-    symptom: "The App Store rejected your build",
+    symptom: "It was fast with ten users",
     diagnosis:
-      "Often it's account deletion, in-app purchases, permissions, or privacy details. I work out what the reviewer is asking for, make the change, and help you resubmit.",
+      "Pages load far more data than they show, and every new user makes it worse.",
   },
-  {
-    symptom: "It was quick with ten users and crawls with more",
-    diagnosis:
-      "Pages often load far more data than they show, or ask the database the same question over and over. I measure where the time goes and fix the slow parts first.",
-  },
-] as const;
+];
