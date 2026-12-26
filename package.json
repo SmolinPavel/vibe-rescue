@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "pnpm dlx wrangler@4 pages dev out",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit"
   },
