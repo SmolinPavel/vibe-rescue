@@ -52,11 +52,11 @@ Constraints:
 - The brand name, prices, and service information must stay easy to edit.
 - The repository is public. It must never contain secrets.
 - The contact form collects name, email, and a description of the problem. It also lets visitors pick a service. It has no backend: a valid form opens a prefilled email in the visitor's own email app, with a copy option as a fallback. It must not simulate a successful submission.
-- Form backend, analytics, payments, and deployment are separate later stages. No database, authentication, or paid external services for now.
+- The site is a static export on Cloudflare Pages. The production domain is `vibe-rescue.com`.
+- Form backend, analytics, and payments are separate later stages. No database, authentication, or paid external services for now.
 
 Open decisions:
 
-- Domain. Do not hardcode a production URL.
 - Pavel has not confirmed these working commitments, so they are left out. He is fine with that. Do not add them to the copy until he confirms them:
   - Scope and price are agreed before work starts.
   - Clients are told when a smaller service would do.

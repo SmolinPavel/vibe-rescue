@@ -29,17 +29,27 @@ The site runs at [http://localhost:3000](http://localhost:3000).
 | `pnpm dev`       | Start the development server       |
 | `pnpm lint`      | Run ESLint                         |
 | `pnpm typecheck` | Run TypeScript checks              |
-| `pnpm build`     | Create a production build          |
-| `pnpm start`     | Serve the production build locally |
+| `pnpm build`     | Export the static site to `out/`   |
+| `pnpm start`     | Serve `out/` as Cloudflare Pages does |
 
 ## Configuration
 
-No environment variables are needed for local development. Before deploying, copy
-`.env.example` to `.env.local` (or use your host's settings) and set:
+No environment variables are needed. The production URL, used for canonical links,
+Open Graph tags, `robots.txt` and `sitemap.xml`, is `url` in `src/content/site.ts`.
 
-| Variable               | Purpose                                            |
-| ---------------------- | -------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Public site URL for canonical and Open Graph links |
+## Deployment
+
+The site is a static export hosted on Cloudflare Pages at
+[vibe-rescue.com](https://vibe-rescue.com).
+
+- A push to `main` deploys to production.
+- A push to any other branch creates a preview deployment, which search engines
+  are told not to index.
+- To roll back, open an earlier production deployment in the Cloudflare dashboard
+  and choose **Rollback to this deployment**.
+
+Response headers are set in `public/_headers`. A future contact API can be added
+as a Pages Function in `functions/`.
 
 ## Editing content
 
@@ -63,6 +73,7 @@ the business facts and [DESIGN.md](DESIGN.md) explains the design system.
 
 ```text
 assets/fonts/    Font used to render the Open Graph image
+public/          Files copied as they are, including Cloudflare's `_headers`
 src/app/         Layout, page, global styles, icons, Open Graph image
 src/assets/      Portrait and product screenshots
 src/components/  Page sections and shared components
@@ -77,4 +88,4 @@ contact form run as Client Components.
 
 The contact form has no backend yet. It validates input, then opens an email with
 the answers filled in, which the visitor sends from their own email app. The form
-backend, analytics, payments, and deployment are planned as separate stages.
+backend, analytics, and payments are planned as separate stages.

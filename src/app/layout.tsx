@@ -8,11 +8,14 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const title = `${site.name} | ${site.tagline}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  alternates: { canonical: "/" },
   title,
   description: site.description,
   authors: [{ name: site.owner.name, url: site.owner.website }],
   openGraph: {
     type: "website",
+    url: "/",
     locale: "en_US",
     siteName: site.name,
     title,
@@ -23,11 +26,6 @@ export const metadata: Metadata = {
     title,
     description: site.description,
   },
-  // Absolute URLs are only emitted once a real domain is configured.
-  ...(site.url && {
-    metadataBase: new URL(site.url),
-    alternates: { canonical: "/" },
-  }),
 };
 
 export const viewport: Viewport = {

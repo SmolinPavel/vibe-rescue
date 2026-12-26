@@ -9,8 +9,8 @@ export const site = {
   ],
   description:
     "Pavel Smolin, a software engineer with 10+ years of experience, helps founders turn AI-built prototypes into reliable, production-ready apps.",
-  /** Set NEXT_PUBLIC_SITE_URL once the domain is decided. */
-  url: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+  /** Canonical production URL. Preview deployments point here too, on purpose. */
+  url: "https://vibe-rescue.com",
   email: "hello@pavelsmolin.com",
   /** The one label used for every button that leads to the contact form. */
   callToAction: "Get help with my app",
