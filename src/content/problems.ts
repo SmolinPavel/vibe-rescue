@@ -1,19 +1,15 @@
-type Problem = { symptom: string; diagnosis: string };
-
-export const commonProblems: Problem[] = [
+/** What founders notice, and what is usually behind it. */
+export const problems = [
   {
     symptom: "Every AI fix breaks something else",
     diagnosis:
-      "The app has outgrown what the tool can keep in view, and nothing checks the parts that already worked. I look for the root cause first, then add tests around it so the next change is safer.",
+      "The app has outgrown what the tool can keep in view, and nothing checks the parts that already worked. I find the root cause first, then add tests around it so the next change is safer.",
   },
   {
     symptom: "It works in the preview, but not on your domain",
     diagnosis:
-      "Often a setting only exists inside the builder: a secret key, a login address, a database connection. I find what’s missing and set up the live version properly.",
+      "Often a setting only exists inside the builder: a secret key, a login address, a database connection.",
   },
-];
-
-export const moreProblems: Problem[] = [
   {
     symptom: "Customers pay and don’t get access",
     diagnosis:
@@ -34,4 +30,4 @@ export const moreProblems: Problem[] = [
     diagnosis:
       "Pages load far more data than they show, and every new user makes it worse.",
   },
-];
+] as const;

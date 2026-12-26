@@ -51,9 +51,9 @@ Copy lives in `src/content`, separate from the components:
 | `services.ts`   | Services, descriptions, prices                    |
 | `problems.ts`   | Problems section                                  |
 | `process.ts`    | How it works, and the access advice               |
-| `capabilities.ts` | Areas of expertise                              |
 | `faq.ts`        | Questions and answers                             |
-| `inspection.ts` | Example app in the hero                           |
+| `inspection.ts` | Problems in the example app                       |
+| `background.ts` | Proof points under the hero, areas of expertise   |
 
 Section headings and introductions sit in their components. Colors and shared
 type styles are defined in `src/app/globals.css`. [PRODUCT.md](PRODUCT.md) records
@@ -63,15 +63,15 @@ the business facts and [DESIGN.md](DESIGN.md) explains the design system.
 
 ```text
 assets/fonts/    Font used to render the Open Graph image
-src/app/         Layout, page, global styles, icon, Open Graph image
+src/app/         Layout, page, global styles, icons, Open Graph image
 src/assets/      Portrait and product screenshots
 src/components/  Page sections and shared components
 src/content/     Editable site content
 src/lib/         Contact form validation and email composition
 ```
 
-Sections are Server Components. Only the hero example and the contact form run
-as Client Components.
+Sections are Server Components. Only the example app, the mobile menu, and the
+contact form run as Client Components.
 
 ## Status
 

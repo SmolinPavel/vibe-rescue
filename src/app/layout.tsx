@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Besley, Onest } from "next/font/google";
+import { Geist } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const besley = Besley({ subsets: ["latin"], variable: "--font-besley" });
-const onest = Onest({ subsets: ["latin"], variable: "--font-onest" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
-const title = `${site.name} | ${site.tagline.join(" ")}`;
+const title = `${site.name} | ${site.tagline}`;
 
 export const metadata: Metadata = {
   title,
@@ -32,7 +31,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5cf66",
+  themeColor: "#fafaf8",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -41,10 +41,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${besley.variable} ${onest.variable}`}
+      className={geist.variable}
       data-scroll-behavior="smooth"
     >
-      <body className="font-sans text-[1.0625rem] leading-relaxed antialiased">
+      <body className="font-sans text-body antialiased">
         {children}
       </body>
     </html>

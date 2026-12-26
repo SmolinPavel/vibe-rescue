@@ -17,18 +17,18 @@ export const steps = [
 export const accessTips = [
   {
     title: "Invite, don’t share passwords",
-    body: "Most services let you add a person to a project. That way you can see who has access.",
+    body: "Most services let you add a person to a project, so you can see who has access.",
   },
   {
     title: "Keep every account in your name",
-    body: "Your code, domain, database, payments, and app store listings should belong to you.",
+    body: "Code, domain, database, payments, and store listings should belong to you.",
   },
   {
     title: "Take a backup first",
-    body: "Have a copy of your code and your data from before anyone changes anything.",
+    body: "Have a copy of your code and data from before anyone changes anything.",
   },
   {
     title: "Remove access when it’s done",
-    body: "Take the person off the project, and replace any secret keys you had to share.",
+    body: "Take the person off the project, and replace any secret keys you shared.",
   },
 ] as const;

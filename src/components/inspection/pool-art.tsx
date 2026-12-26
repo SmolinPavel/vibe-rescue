@@ -38,7 +38,7 @@ export function PoolArt({ className }: { className?: string }) {
           strokeLinecap="round"
           fill="none"
         />
-        <circle cx="238" cy="181" r="22" fill="#F5CF66" />
+        <circle cx="238" cy="181" r="22" fill="#F5CF65" />
         <path d="M226 163a22 22 0 0 0 0 36" stroke="#DDAE36" strokeWidth="5" fill="none" />
         <rect x="272" y="140" width="50" height="82" rx="20" fill="#fff" />
         <path d="M288 156v50" stroke="#1C66A8" strokeWidth="8" strokeLinecap="round" />

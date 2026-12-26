@@ -1,26 +1,26 @@
 import { navigation, site } from "@/content/site";
-import { ButtonLink } from "./button-link";
 import { BrandMark } from "./icons";
+import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-butter">
-      <div className="shell flex items-center justify-between gap-3 py-3">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+      <div className="shell flex h-16 items-center justify-between gap-4 lg:h-18">
         <a
           href="#main"
-          className="flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-lg font-bold tracking-tight sm:text-xl"
+          className="flex min-h-11 items-center gap-2.5 whitespace-nowrap text-lg font-semibold tracking-tight"
         >
-          <BrandMark className="size-7 shrink-0 max-[24rem]:hidden" />
+          <BrandMark className="size-7 shrink-0" />
           {site.name}
         </a>
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-1 md:gap-8">
           <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex gap-6 font-medium">
+            <ul className="flex gap-5 text-small lg:gap-7">
               {navigation.map(({ label, href }) => (
                 <li key={href}>
                   <a
                     href={href}
-                    className="inline-flex min-h-11 items-center decoration-2 hover:underline"
+                    className="inline-flex min-h-11 items-center text-muted transition-colors hover:text-ink"
                   >
                     {label}
                   </a>
@@ -28,12 +28,14 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <ButtonLink
+          <a
             href="#contact"
-            className="min-h-11! whitespace-nowrap px-3! py-2! text-sm sm:px-4! sm:text-[0.9375rem]"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-ink px-4 text-small font-medium text-white transition-colors hover:bg-ink-soft"
           >
-            {site.callToAction}
-          </ButtonLink>
+            <span className="lg:hidden">Get help</span>
+            <span className="hidden lg:inline">{site.callToAction}</span>
+          </a>
+          <MobileMenu />
         </div>
       </div>
     </header>

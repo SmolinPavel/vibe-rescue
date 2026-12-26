@@ -1,14 +1,19 @@
 /** Brand, owner and link details used across the whole site. */
 export const site = {
   name: "Vibe Rescue",
-  tagline: ["You vibe-coded it.", "I’ll help you ship it."],
+  tagline: "You vibe-coded it. I’ll help you ship it.",
+  /** The tagline as set in the hero, with the words that get the butter underline. */
+  taglineLines: [
+    { text: "You vibe-coded it.", highlight: "" },
+    { text: "I’ll help you", highlight: "ship it." },
+  ],
   description:
-    "Pavel Smolin, a software engineer with 10+ years of experience, helps founders fix, finish, and launch apps built with AI coding tools.",
+    "Pavel Smolin, a software engineer with 10+ years of experience, helps founders turn AI-built prototypes into reliable, production-ready apps.",
   /** Set NEXT_PUBLIC_SITE_URL once the domain is decided. */
   url: process.env.NEXT_PUBLIC_SITE_URL || undefined,
   email: "hello@pavelsmolin.com",
   /** The one label used for every button that leads to the contact form. */
-  callToAction: "Tell me what’s stuck",
+  callToAction: "Get help with my app",
   owner: {
     name: "Pavel Smolin",
     website: "https://pavelsmolin.com",
@@ -25,6 +30,7 @@ export const site = {
 } as const;
 
 export const navigation = [
+  { label: "Example", href: "#example" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "How it works", href: "#process" },

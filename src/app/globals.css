@@ -1,20 +1,21 @@
 @import "tailwindcss" source("..");
 
 /*
- * Colors come from Pavel's portrait: butter sweater, deep water, pale sky.
+ * Warm paper and deep teal carry the page. Butter is an accent only.
  * Red marks a problem and green marks a fix. Neither is ever decoration.
  */
 @theme {
-  --color-butter: #f5cf66;
-  --color-butter-light: #fbe3a1;
-  --color-ink: #0f303a;
-  --color-ink-soft: #1d4753;
-  --color-sea: #0d3440;
-  --color-sky: #dfecf2;
-  --color-muted: #47616a;
-  --color-foam: #b9d0d8;
+  --color-paper: #fafaf8;
+  --color-line: #e5e7e4;
+  --color-control: #7c8a8d;
+  --color-ink: #142e32;
+  --color-ink-soft: #28474c;
+  --color-muted: #536367;
+  --color-deep: #103238;
+  --color-foam: #b7c9cb;
+  --color-butter: #f5cf65;
+  --color-butter-light: #fae2a0;
   --color-problem: #bf3219;
-  --color-problem-tint: #fdebe6;
   --color-fixed: #126b4b;
   --color-fixed-tint: #e0f3ea;
 
@@ -22,26 +23,44 @@
   --color-tide: #1c66a8;
   --color-tide-tint: #e9f3fb;
 
-  --font-sans: var(--font-onest), system-ui, sans-serif;
-  --font-display: var(--font-besley), Georgia, serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 0.4vw + 1.02rem, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-title: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-heading: clamp(1.875rem, 2.4vw + 1.2rem, 3.125rem);
+  --text-heading--line-height: 1.08;
+  --text-display: clamp(1.8rem, 8.5vw, 2.75rem);
+  --text-display--line-height: 1.06;
 
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-pin: pin 0.7s var(--ease-settle) backwards;
+  --animate-resolve: resolve 0.5s var(--ease-settle);
+  --animate-appear: appear 0.4s var(--ease-settle);
 }
 
-@keyframes pin {
+@keyframes resolve {
+  from {
+    transform: scale(0.3) rotate(-25deg);
+  }
+}
+
+@keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(-1.25rem) scale(1.35);
+    transform: translateY(0.375rem);
   }
 }
 
 @layer base {
   html {
     color: var(--color-ink);
-    background: white;
+    background: var(--color-paper);
     accent-color: var(--color-ink);
-    caret-color: var(--color-problem);
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
@@ -51,7 +70,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
   }
 
@@ -60,40 +79,63 @@
     background: var(--color-butter);
   }
 
-  a {
-    text-underline-offset: 0.22em;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
 /* Use on any dark surface so the focus ring stays visible. */
-@utility surface-sea {
+@utility surface-deep {
   --focus-ring: var(--color-butter);
   color: white;
-  background-color: var(--color-sea);
+  background-color: var(--color-deep);
 }
 
-@utility display {
-  font-family: var(--font-display);
+@utility heading {
+  font-size: var(--text-heading);
   font-weight: 600;
-  letter-spacing: -0.022em;
-  line-height: 1.08;
-  text-wrap: balance;
+  letter-spacing: -0.035em;
+  line-height: var(--text-heading--line-height);
+}
+
+@utility title {
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: var(--text-title--line-height);
 }
 
 @utility shell {
   width: 100%;
-  max-width: 82rem;
+  max-width: 80rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
+@utility section-space {
+  padding-block: clamp(4.5rem, 8vw, 8rem);
+}
+
+/* The butter underline is the brand's link style, on light and dark. */
 @utility text-link {
-  font-weight: 600;
-  text-decoration-line: underline;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-butter);
   text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.2s;
 
   &:hover {
-    text-decoration-thickness: 4px;
+    text-decoration-color: currentColor;
   }
 }
 
@@ -105,11 +147,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   *,
-  *::before,
-  *::after {
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
   }
 }

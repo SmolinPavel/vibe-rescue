@@ -3,26 +3,21 @@ import { PlusIcon } from "./icons";
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="pb-20 lg:pb-32">
-      <div className="shell">
-        <div className="mx-auto max-w-[52rem]">
-          <h2
-            id="faq-title"
-            className="display text-[clamp(1.875rem,3.4vw,2.75rem)]"
-          >
-            Good questions to ask first
-          </h2>
-          <div className="mt-8 border-b border-ink/25">
-            {faqs.map(({ question, answer }) => (
-              <details key={question} className="group border-t border-ink/25">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold leading-snug [&::-webkit-details-marker]:hidden">
-                  {question}
-                  <PlusIcon className="size-5 shrink-0 transition-transform duration-300 ease-settle group-open:rotate-45" />
-                </summary>
-                <p className="max-w-[58ch] pb-6 text-muted">{answer}</p>
-              </details>
-            ))}
-          </div>
+    <section id="faq" aria-labelledby="faq-title" className="section-space">
+      <div className="shell grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
+        <h2 id="faq-title" className="heading">
+          Good questions to ask first
+        </h2>
+        <div className="border-t border-ink">
+          {faqs.map(({ question, answer }) => (
+            <details key={question} className="group border-b border-line">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-medium leading-snug [&::-webkit-details-marker]:hidden">
+                {question}
+                <PlusIcon className="size-5 shrink-0 text-muted transition-transform duration-300 ease-settle group-open:rotate-45 group-hover:text-ink" />
+              </summary>
+              <p className="max-w-[60ch] pb-6 text-muted">{answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

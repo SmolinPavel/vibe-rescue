@@ -1,5 +1,5 @@
 import { findings, type FindingId } from "@/content/inspection";
-import { CheckIcon } from "../icons";
+import { Pin } from "./pin";
 
 type MarkerProps = {
   id: FindingId;
@@ -11,7 +11,7 @@ type MarkerProps = {
 
 export const markerId = (id: FindingId) => `marker-${id}`;
 
-/** A numbered review marker pinned to the part of the app it concerns. */
+/** A pin on the part of the app it concerns. Selecting it opens the matching note. */
 export function Marker({
   id,
   isSelected,
@@ -29,12 +29,9 @@ export function Marker({
       aria-pressed={isSelected}
       aria-label={`Note ${index + 1}: ${isFixed ? finding.fixedTitle : finding.title}`}
       onClick={() => onSelect(id)}
-      style={{ animationDelay: `${300 + index * 140}ms` }}
-      className={`absolute z-10 flex size-11 animate-pin cursor-pointer items-center justify-center rounded-full rounded-bl-md border-[3px] border-white text-base font-bold text-white shadow-[0_4px_12px_rgb(15_48_58/0.3)] transition-[background-color,scale] duration-300 hover:scale-110 ${
-        isFixed ? "bg-fixed" : "bg-problem"
-      } ${isSelected ? "scale-110" : ""} ${className}`}
+      className={`absolute z-10 cursor-pointer rounded-full rounded-bl-[18%] bg-white p-[3px] shadow-[0_4px_12px_rgb(16_50_56/0.28)] transition-[scale] duration-300 ease-settle hover:scale-110 ${isSelected ? "scale-110" : ""} ${className}`}
     >
-      {isFixed ? <CheckIcon className="size-5" /> : index + 1}
+      <Pin number={index + 1} isFixed={isFixed} className="size-9.5" />
     </button>
   );
 }

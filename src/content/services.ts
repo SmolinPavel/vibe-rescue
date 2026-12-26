@@ -4,61 +4,93 @@ export type Service = {
   name: string;
   /** Price in whole US dollars. */
   price: number;
-  /** True when the price is a starting point rather than a fixed fee. */
-  startingAt: boolean;
-  /** The question a founder has when this is the right service. */
-  question: string;
-  summary: string;
-  covers: string[];
+  /** The situation a founder is in when this is the right service. */
+  bestFor: string;
+  includes: string[];
+  /** What the customer ends up with. */
+  outcome: string;
 };
 
-export const services: Service[] = [
+export type ServiceGroup = {
+  title: string;
+  /** Explains what the prices in this group mean. */
+  pricing: string;
+  /** True when prices are a starting point rather than a fixed fee. */
+  startingAt: boolean;
+  services: Service[];
+};
+
+export const serviceGroups: ServiceGroup[] = [
   {
-    id: "consultation",
-    name: "Engineering Consultation",
-    price: 149,
+    title: "Find out where you stand",
+    pricing: "Fixed prices. The amount listed is the fee.",
     startingAt: false,
-    question: "What’s wrong, and what do I do about it?",
-    summary:
-      "We take 60 minutes to investigate one specific problem. I look at the code behind it, and you leave with next steps you can act on.",
-    covers: ["One problem, in depth", "The code behind it", "Clear next steps"],
-  },
-  {
-    id: "code-review",
-    name: "Code Review",
-    price: 399,
-    startingAt: false,
-    question: "Is this ready for real customers?",
-    summary:
-      "I review the part of your app we agree on and tell you what’s solid, what’s risky, and what stands between you and launch.",
-    covers: [
-      "How it’s put together",
-      "Code quality",
-      "Speed",
-      "Readiness to launch",
+    services: [
+      {
+        id: "consultation",
+        name: "Engineering Consultation",
+        price: 149,
+        bestFor: "One thing is wrong, and you need to know why.",
+        includes: [
+          "60 minutes with me",
+          "One specific problem, investigated",
+          "A look at the code behind it",
+        ],
+        outcome: "An explanation of the problem and next steps you can act on.",
+      },
+      {
+        id: "code-review",
+        name: "Code Review",
+        price: 399,
+        bestFor: "It works, and you want to know if it’s ready for customers.",
+        includes: [
+          "The part of the app we agree on",
+          "Architecture and code quality",
+          "Performance and production readiness",
+        ],
+        outcome:
+          "A clear view of what’s solid, what’s risky, and what stands between you and launch.",
+      },
     ],
   },
   {
-    id: "fix-my-app",
-    name: "Fix My App",
-    price: 699,
+    title: "Get the work done",
+    pricing:
+      "Starting prices. The final cost depends on the size and state of your code.",
     startingAt: true,
-    question: "Can you just make it work?",
-    summary:
-      "Yes, this is the hands-on one. I get into the code and fix what your AI tool keeps going around in circles on.",
-    covers: ["Bugs", "Broken integrations", "Technical issues"],
-  },
-  {
-    id: "ship-my-app",
-    name: "Ship My App",
-    price: 1999,
-    startingAt: true,
-    question: "Can you help me get it live?",
-    summary:
-      "I help prepare the app you already have for production, then launch it on the web or in the mobile app stores.",
-    covers: ["Production setup", "Web launch", "App Store and Google Play"],
+    services: [
+      {
+        id: "fix-my-app",
+        name: "Fix My App",
+        price: 699,
+        bestFor: "Your AI tool keeps going around in circles.",
+        includes: [
+          "Bugs",
+          "Broken integrations",
+          "Other technical issues in the way",
+        ],
+        outcome: "Hands-on fixes, made in the app you already have.",
+      },
+      {
+        id: "ship-my-app",
+        name: "Ship My App",
+        price: 1999,
+        bestFor: "The app is nearly there, and it needs to go live.",
+        includes: [
+          "Getting your app ready for production",
+          "Web launch",
+          "App Store and Google Play launch",
+        ],
+        outcome:
+          "Your existing app prepared for real customers, and help getting it live.",
+      },
+    ],
   },
 ];
+
+export const services = serviceGroups.flatMap((group) => group.services);
+
+export const lowestPrice = Math.min(...services.map(({ price }) => price));
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",

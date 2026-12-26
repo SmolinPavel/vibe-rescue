@@ -1,7 +1,8 @@
+import { ArrowIcon } from "./icons";
+
 type ButtonLinkProps = {
   href: string;
   tone?: "ink" | "butter";
-  className?: string;
   children: React.ReactNode;
 };
 
@@ -10,18 +11,15 @@ const tones = {
   butter: "bg-butter text-ink hover:bg-butter-light",
 };
 
-export function ButtonLink({
-  href,
-  tone = "ink",
-  className = "",
-  children,
-}: ButtonLinkProps) {
+/** The main call to action. Ink on light surfaces, butter on dark ones. */
+export function ButtonLink({ href, tone = "ink", children }: ButtonLinkProps) {
   return (
     <a
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center rounded-lg px-5 py-3 text-center font-semibold leading-tight transition-colors ${tones[tone]} ${className}`}
+      className={`group inline-flex min-h-13 items-center justify-center gap-2.5 rounded-lg px-6 font-medium transition-[background-color,scale] active:scale-[0.98] ${tones[tone]}`}
     >
       {children}
+      <ArrowIcon className="size-4.5 transition-transform duration-300 ease-settle group-hover:translate-x-1" />
     </a>
   );
 }

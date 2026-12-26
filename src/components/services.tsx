@@ -1,81 +1,91 @@
 import {
   formatPrice,
+  serviceGroups,
   serviceHash,
-  services,
   type Service,
 } from "@/content/services";
-import { CheckIcon } from "./icons";
+import { ArrowIcon } from "./icons";
 
 export function Services() {
   return (
     <section
       id="services"
       aria-labelledby="services-title"
-      className="bg-sky py-20 lg:py-32"
+      className="section-space"
     >
       <div className="shell">
-        <div className="max-w-[60ch]">
-          <h2
-            id="services-title"
-            className="display text-[clamp(2.125rem,4.8vw,4rem)]"
-          >
-            Choose how far you want me to go
-          </h2>
-          <p className="mt-5 text-lg text-muted">
-            The first two tell you where you stand. The last two get the work
-            done.
-          </p>
-        </div>
+        <h2 id="services-title" className="heading">
+          Choose how far you want me to go
+        </h2>
+        <p className="mt-5 max-w-[56ch] text-lead text-muted">
+          Start with answers, or go straight to the hands-on work. Not sure
+          which fits? Describe the problem and we’ll work it out.
+        </p>
 
-        <ul className="mt-12 grid gap-3 lg:mt-16">
-          {services.map((service) => (
-            <ServiceRow key={service.id} service={service} />
-          ))}
-        </ul>
+        {serviceGroups.map((group) => (
+          <div key={group.title} className="mt-14 lg:mt-20">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-ink pb-4">
+              <h3 className="title">{group.title}</h3>
+              <p className="text-small text-muted">{group.pricing}</p>
+            </div>
+            {group.services.map((service) => (
+              <ServiceRow
+                key={service.id}
+                service={service}
+                startingAt={group.startingAt}
+              />
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   );
 }
 
-function ServiceRow({ service }: { service: Service }) {
+type ServiceRowProps = { service: Service; startingAt: boolean };
+
+function ServiceRow({ service, startingAt }: ServiceRowProps) {
   return (
-    <li className="grid gap-x-10 gap-y-5 rounded-xl bg-white p-6 sm:p-8 md:grid-cols-[1fr_14rem] lg:grid-cols-[1.5fr_1fr_13rem]">
+    <article className="grid gap-x-10 gap-y-6 border-b border-line py-8 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_11.5rem] lg:py-10">
       <div>
-        <h3 className="display text-[clamp(1.625rem,2.6vw,2.25rem)]">
-          {service.name}
-        </h3>
-        <p className="mt-2 text-lg font-semibold">{service.question}</p>
-        <p className="mt-1.5 max-w-[54ch] text-muted">{service.summary}</p>
+        <h4 className="title">{service.name}</h4>
+        <p className="mt-2 max-w-[34ch] text-muted">{service.bestFor}</p>
       </div>
 
-      <ul className="space-y-1.5 lg:pt-2">
-        {service.covers.map((item) => (
-          <li key={item} className="flex gap-2.5">
-            <CheckIcon className="mt-1 size-5 shrink-0 text-ink" />
-            {item}
-          </li>
-        ))}
-      </ul>
+      <div className="md:row-start-2 lg:row-start-auto">
+        <h5 className="text-small font-semibold">What’s included</h5>
+        <ul className="mt-2 space-y-1.5 text-small text-muted">
+          {service.includes.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
 
-      <div className="flex flex-wrap items-end justify-between gap-4 md:col-start-2 md:row-span-2 md:row-start-1 md:flex-col md:items-stretch lg:col-start-3 lg:row-span-1">
-        <p className="leading-tight">
-          {service.startingAt && (
-            <span className="block text-[0.9375rem] text-muted">
-              Starting at
-            </span>
-          )}
-          <span className="text-[2rem] font-semibold tabular-nums tracking-tight">
+      <div className="md:row-start-2 lg:row-start-auto">
+        <h5 className="text-small font-semibold">What you get</h5>
+        <p className="mt-2 max-w-[36ch] text-small text-muted">
+          {service.outcome}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-end justify-between gap-4 md:col-start-2 md:row-start-1 md:flex-col md:items-end lg:col-start-4 lg:items-stretch lg:justify-start">
+        <p className="leading-tight md:text-right lg:text-left">
+          <span className="block text-small text-muted">
+            {startingAt ? "Starting at" : "Fixed price"}
+          </span>
+          <span className="text-[1.75rem] font-semibold tabular-nums tracking-[-0.03em]">
             {formatPrice(service.price)}
           </span>
         </p>
         <a
           href={`#${serviceHash(service.id)}`}
-          aria-label={`Ask about ${service.name}`}
-          className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-white"
+          aria-label={`Ask about this: ${service.name}`}
+          className="group inline-flex min-h-11 items-center justify-between gap-2 rounded-lg border border-control px-4 text-small font-medium transition-colors hover:border-ink hover:bg-butter"
         >
           Ask about this
+          <ArrowIcon className="size-4 transition-transform duration-300 ease-settle group-hover:translate-x-0.5" />
         </a>
       </div>
-    </li>
+    </article>
   );
 }

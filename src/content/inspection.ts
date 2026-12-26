@@ -1,4 +1,4 @@
-/** Problems hidden in Tidepool, the made-up app in the hero. */
+/** Problems hidden in Tidepool, the made-up app in the example. */
 export type FindingId = "spot" | "payment" | "privacy";
 
 export type Finding = {
@@ -19,7 +19,7 @@ export const findings: Finding[] = [
     cause:
       "The app checks for space, then waits for the payment. Nothing holds the spot in between.",
     fixedTitle: "The last spot sells once",
-    fix: "A spot is now held from the moment someone starts to pay.",
+    fix: "The app now holds a spot from the moment someone starts to pay.",
   },
   {
     id: "payment",
@@ -35,7 +35,7 @@ export const findings: Finding[] = [
     title: "Maya can see another family’s booking",
     impact: "Names and phone numbers are visible to other customers.",
     cause:
-      "The app asks for bookings without checking whose they are. The design just makes it easy to miss.",
+      "The app asks for bookings without checking whose they are. Nothing on screen looks broken.",
     fixedTitle: "Bookings are private",
     fix: "The database now returns only the bookings that belong to her.",
   },

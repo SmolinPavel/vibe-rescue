@@ -9,15 +9,15 @@ related_targets: []
 
 Mode: Persuade. Audience: non-technical founders with an AI-built app that is stuck. Job: send a request for help.
 
-Proof: Pavel's published portrait, real Council AI Advisors screenshots, published prices, 10+ years of experience.
+Proof: Pavel's published portrait, real Council AI Advisors screenshots, published prices, 10+ years of experience, former engineer at Pagoda, experience leading teams.
 Constraints: tagline, prices and facts are fixed. No invented social proof. No backend. The four unconfirmed commitments in PRODUCT.md stay out of the copy.
-Open decisions: contact address, reply time, turnaround, payment terms, domain.
+Open decisions: reply time, turnaround, payment terms, domain.
 
 ## Direction contract
 
-- **THESIS:** The page does an inspection in front of you. It refuses the claim-first agency page: the visitor opens a finding in a believable app, reads it in plain English, and fixes it.
-- **OWN-WORLD:** Colors from Pavel's own photo: butter yellow fields, deep sea ink, pale sky. Bridge red only ever marks a problem, green only a fix. Besley, a sturdy Clarendon, speaks as Pavel; Onest handles interface and reading text. Tidepool, the example app, has its own blue identity so it reads as someone else's product.
-- **STORY:** I understand the offer; I see how this person thinks; he has shipped his own product; my problem is on the list; I know the price; I can write to him.
-- **FIRST VIEWPORT:** Butter field. Tagline in two lines at left with introduction and primary button, portrait at right. Below, a wide app screen with numbered markers and Pavel's note beside it, crossing from butter to white.
-- **FORM:** The Inspection. seed: none (unavailable). The roll was skipped because concept-seed waits for a telemetry answer that only Pavel can give. The direction comes from section 5 of the critique he asked this redesign to build on.
+- **THESIS:** A senior engineer's own site, not an agency page. It shows how Pavel thinks by letting the visitor open and fix three problems in a believable app.
+- **OWN-WORLD:** Warm paper, deep teal, and one small yellow accent taken from the sweater in Pavel's photo. Red only marks a problem, green only a fix. Geist throughout. Content sits in ruled rows. The review marker is logo, favicon, and pin. Tidepool, the example app, keeps its own blue identity.
+- **STORY:** I understand the offer and see who is behind it; I see how he thinks; my problem is on the list; he has shipped his own product; I know the price and what I get; I can write to him.
+- **FIRST VIEWPORT:** Paper background. Tagline in two lines at left with introduction, primary button, and services link; portrait at right. Four checkable facts in a ruled row beneath.
+- **FORM:** Pinned by Pavel's refinement brief of December 2026: light neutral palette, restrained type, selective yellow, two-column hero.
 - **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

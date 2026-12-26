@@ -100,7 +100,7 @@ export function ContactForm({ email }: { email: string }) {
     "aria-invalid": Boolean(errors[field]),
     "aria-describedby": errors[field] ? `${field}-error` : undefined,
     className:
-      "mt-2 block w-full rounded-lg border-2 border-muted/60 bg-white px-4 py-3 leading-normal transition-colors placeholder:text-muted hover:border-muted aria-invalid:border-problem",
+      "mt-2 block w-full rounded-lg border border-control bg-white px-4 py-3 leading-normal transition-colors placeholder:text-muted hover:border-ink aria-invalid:border-problem aria-invalid:ring-1 aria-invalid:ring-problem",
   });
 
   return (
@@ -110,15 +110,15 @@ export function ContactForm({ email }: { email: string }) {
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="contact-title"
-      className="space-y-6 self-start rounded-xl bg-white p-5 sm:p-9"
+      className="space-y-6 self-start rounded-xl bg-white p-5 text-ink [--focus-ring:var(--color-ink)] sm:p-9"
     >
       <fieldset>
-        <legend className="font-semibold">What do you need?</legend>
+        <legend className="font-medium">What do you need?</legend>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {serviceOptions.map(({ id, name }) => (
             <label
               key={id}
-              className="relative flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-muted/40 px-3.5 text-[0.9375rem] font-medium transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink"
+              className="relative flex min-h-11 cursor-pointer items-center rounded-lg border border-control px-3.5 text-small font-medium transition-colors hover:border-ink has-checked:border-ink has-checked:bg-butter has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink"
             >
               <input
                 id={id}
@@ -158,33 +158,33 @@ export function ContactForm({ email }: { email: string }) {
       <div>
         <button
           type="submit"
-          className="min-h-13 w-full cursor-pointer rounded-lg bg-ink px-6 py-3 font-semibold text-white transition-colors hover:bg-ink-soft"
+          className="min-h-13 w-full cursor-pointer rounded-lg bg-ink px-6 py-3 font-medium text-white transition-[background-color,scale] active:scale-[0.99] hover:bg-ink-soft"
         >
           Continue in your email app
         </button>
-        <p className="mt-3 text-[0.9375rem] text-muted">
+        <p className="mt-3 text-small text-muted">
           This opens an email to me with your answers filled in. Nothing is sent
           until you press send there.
         </p>
-      </div>
 
-      <div role="status">
-        {isComposed && (
-          <div className="rounded-lg bg-sky p-4 sm:p-5">
-            <p className="font-semibold">Didn’t your email app open?</p>
-            <p className="mt-1">
-              Copy your message and send it to{" "}
-              <strong className="font-semibold">{email}</strong>.
-            </p>
-            <button
-              type="button"
-              onClick={copyMessage}
-              className="mt-3 min-h-11 cursor-pointer rounded-lg border-2 border-ink px-4 font-semibold transition-colors hover:bg-ink hover:text-white"
-            >
-              {copyLabels[copyState]}
-            </button>
-          </div>
-        )}
+        <div role="status">
+          {isComposed && (
+            <div className="mt-6 rounded-lg border border-line bg-paper p-4 sm:p-5">
+              <p className="font-medium">Didn’t your email app open?</p>
+              <p className="mt-1">
+                Copy your message and send it to{" "}
+                <strong className="font-medium">{email}</strong>.
+              </p>
+              <button
+                type="button"
+                onClick={copyMessage}
+                className="mt-3 min-h-11 cursor-pointer rounded-lg border border-ink px-4 text-small font-medium transition-colors hover:bg-butter"
+              >
+                {copyLabels[copyState]}
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </form>
   );
@@ -200,14 +200,14 @@ type FieldProps = {
 function Field({ name, label, error, children }: FieldProps) {
   return (
     <div>
-      <label htmlFor={name} className="font-semibold">
+      <label htmlFor={name} className="font-medium">
         {label}
       </label>
       {children}
       {error && (
         <p
           id={`${name}-error`}
-          className="mt-2 text-[0.9375rem] font-medium leading-snug text-problem"
+          className="mt-2 text-small font-medium leading-snug text-problem"
         >
           {error}
         </p>

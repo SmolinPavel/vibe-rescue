@@ -33,72 +33,76 @@ export function TidepoolScreen({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl bg-white shadow-[0_24px_60px_-12px_rgb(15_48_58/0.35)] ring-1 ring-ink/10">
-      <div className="flex items-center gap-2 border-b border-ink/10 bg-sky px-4 py-2.5 text-sm text-muted">
+    <div className="@container flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-ink/15 lg:rounded-lg lg:ring-0">
+      <div className="flex items-center gap-2 border-b border-line bg-paper px-4 py-2.5 text-sm text-muted">
         <LockIcon className="size-4 shrink-0" />
         tidepoolswim.example
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-b border-ink/10 px-4 py-3.5 text-[0.9375rem] sm:px-7">
-        <p className="text-lg font-extrabold tracking-tight text-tide">
+      <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3.5 text-small @md:px-6">
+        <p className="text-lg font-bold tracking-tight text-tide">
           tidepool
         </p>
         <div className="flex items-center gap-5">
-          <span className="hidden sm:inline">Classes</span>
-          <span className="hidden font-semibold text-tide sm:inline">
+          <span className="hidden @md:inline">Classes</span>
+          <span className="hidden font-semibold text-tide @md:inline">
             My bookings
           </span>
-          <span className="flex size-9 items-center justify-center rounded-full bg-tide-tint text-sm font-bold text-tide">
+          <span className="flex size-9 items-center justify-center rounded-full bg-tide-tint text-sm font-semibold text-tide">
             MR
           </span>
         </div>
       </div>
 
-      <div className="grid gap-x-7 gap-y-6 p-4 sm:p-7 md:grid-cols-[1.1fr_1fr]">
-        <div>
-          <PoolArt className="aspect-[12/5] w-full rounded-lg md:aspect-[4/3]" />
-          <p className="mt-4 text-xl font-bold leading-snug">
+      <div className="grid grow gap-x-6 gap-y-6 p-4 @md:p-6 @lg:grid-cols-[1.1fr_1fr]">
+        <div className="flex flex-col">
+          <PoolArt className="aspect-[12/5] w-full grow rounded-lg @lg:aspect-[4/3]" />
+          <p className="mt-4 text-xl font-semibold leading-snug">
             Saturday beginners
           </p>
           <p className="text-muted">10:00 to 10:45, shallow pool</p>
           <div
-            className={`relative mt-4 rounded-lg bg-tide-tint px-4 py-3 pr-14 outline-3 outline-offset-2 transition-[outline-color] duration-300 ${outline("spot")}`}
+            className={`relative mt-4 rounded-lg bg-tide-tint px-4 py-3 pr-14 outline-2 outline-offset-3 transition-[outline-color] duration-300 ${outline("spot")}`}
           >
             <Swap
               showSecond={spotFixed}
               first={
                 <>
-                  <p className="font-bold text-tide">1 spot left</p>
-                  <p className="text-[0.9375rem]">2 people are paying now</p>
+                  <p className="font-semibold text-tide">1 spot left</p>
+                  <p className="text-small">2 people are paying now</p>
                 </>
               }
               second={
                 <>
-                  <p className="font-bold text-tide">{paymentFixed ? "You’re booked" : "Your spot is held"}</p>
-                  <p className="text-[0.9375rem]">{paymentFixed
+                  <p className="font-semibold text-tide">
+                    {paymentFixed ? "You’re booked" : "Your spot is held"}
+                  </p>
+                  <p className="text-small">
+                    {paymentFixed
                       ? "See you Saturday at 10:00"
-                      : "Nobody else can book it"}</p>
+                      : "Nobody else can book it"}
+                  </p>
                 </>
               }
             />
-            <Marker {...markerProps("spot")} className="-top-5 right-3" />
+            <Marker {...markerProps("spot")} className="-top-4 right-3" />
           </div>
         </div>
 
         <div className="flex flex-col">
           <div
-            className={`relative rounded-lg border border-ink/15 p-4 pr-14 outline-3 outline-offset-2 transition-[outline-color] duration-300 ${outline("payment")}`}
+            className={`relative rounded-lg border border-ink/15 p-4 pr-14 outline-2 outline-offset-3 transition-[outline-color] duration-300 ${outline("payment")}`}
           >
-            <p className="font-bold">Payment received</p>
-            <p className="text-[0.9375rem] text-muted">
+            <p className="font-semibold">Payment received</p>
+            <p className="text-small text-muted">
               $24.00, card ending 4242
             </p>
-            <Marker {...markerProps("payment")} className="-top-5 right-3" />
+            <Marker {...markerProps("payment")} className="-top-4 right-3" />
           </div>
 
           <div className="relative mt-7 pr-14">
-            <p className="text-xl font-bold leading-snug">Your bookings</p>
-            <Marker {...markerProps("privacy")} className="-top-1 right-3" />
+            <p className="text-xl font-semibold leading-snug">Your bookings</p>
+            <Marker {...markerProps("privacy")} className="-top-2 right-3" />
           </div>
           <div className="mt-4 grid">
             <Collapse open={paymentFixed}>
@@ -110,24 +114,24 @@ export function TidepoolScreen({
             </Collapse>
             <Collapse open={!privacyFixed}>
               <div
-                className={`relative rounded-lg outline-3 -outline-offset-3 transition-[outline-color] duration-300 ${outline("privacy")}`}
+                className={`relative rounded-lg outline-2 -outline-offset-2 transition-[outline-color] duration-300 ${outline("privacy")}`}
               >
                 <BookingRow
                   name="Oliver Tran"
                   detail="Sunday juniors, (415) 555-0134"
-                  className="bg-sky/70"
+                  className="bg-tide-tint"
                 />
               </div>
             </Collapse>
             <Collapse open={privacyFixed && !paymentFixed}>
-              <p className="rounded-lg border border-dashed border-ink/30 p-4 text-[0.9375rem] text-muted">
+              <p className="rounded-lg border border-dashed border-ink/30 p-4 text-small text-muted">
                 No bookings yet
               </p>
             </Collapse>
           </div>
 
-          <div className="mt-auto hidden border-t border-ink/15 pt-4 text-[0.9375rem] md:block">
-            <p className="font-bold">Before your first class</p>
+          <div className="mt-auto hidden border-t border-ink/15 pt-4 text-small @lg:block">
+            <p className="font-semibold">Before your first class</p>
             <p className="text-muted">
               Bring goggles and a towel, and arrive ten minutes early.
             </p>
@@ -143,8 +147,8 @@ type BookingRowProps = { name: string; detail: string; className?: string };
 function BookingRow({ name, detail, className = "" }: BookingRowProps) {
   return (
     <div className={`rounded-lg p-4 ${className}`}>
-      <p className="font-bold">{name}</p>
-      <p className="text-[0.9375rem] text-muted">{detail}</p>
+      <p className="font-semibold">{name}</p>
+      <p className="text-small text-muted">{detail}</p>
     </div>
   );
 }
