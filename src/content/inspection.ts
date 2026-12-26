@@ -35,7 +35,7 @@ export const findings: Finding[] = [
     title: "Maya can see another family’s booking",
     impact: "Names and phone numbers are visible to other customers.",
     cause:
-      "The app asks for bookings without checking whose they are. Nothing on screen looks broken.",
+      "The app asks for bookings without checking whose they are. Nothing crashes, so it’s easy to miss.",
     fixedTitle: "Bookings are private",
     fix: "The database now returns only the bookings that belong to her.",
   },

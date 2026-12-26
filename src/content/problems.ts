@@ -3,7 +3,7 @@ export const problems = [
   {
     symptom: "Every AI fix breaks something else",
     diagnosis:
-      "The app has outgrown what the tool can keep in view, and nothing checks the parts that already worked. I find the root cause first, then add tests around it so the next change is safer.",
+      "The app has outgrown what the tool can keep in view, and nothing checks the parts that already worked. Each new prompt patches a symptom and leaves the cause in place.",
   },
   {
     symptom: "It works in the preview, but not on your domain",

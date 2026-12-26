@@ -84,12 +84,9 @@ export function About() {
         <h3 className="mt-16 text-lead font-semibold lg:mt-24">
           What I work with
         </h3>
-        <dl className="mt-5 grid gap-x-8 border-t border-white/20 sm:grid-cols-2 lg:grid-cols-5 lg:pt-5">
+        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/20 pt-5 sm:gap-x-8 lg:grid-cols-5">
           {capabilities.map(({ area, detail }) => (
-            <div
-              key={area}
-              className="border-b border-white/15 py-4 lg:border-0 lg:py-0"
-            >
+            <div key={area}>
               <dt className="font-medium">{area}</dt>
               <dd className="mt-0.5 text-small text-foam">{detail}</dd>
             </div>

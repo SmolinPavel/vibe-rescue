@@ -9,6 +9,8 @@ export type Service = {
   includes: string[];
   /** What the customer ends up with. */
   outcome: string;
+  /** What makes the final price higher, for services with a starting price. */
+  priceNote?: string;
 };
 
 export type ServiceGroup = {
@@ -44,19 +46,20 @@ export const serviceGroups: ServiceGroup[] = [
         price: 399,
         bestFor: "It works, and you want to know if it’s ready for customers.",
         includes: [
-          "The part of the app we agree on",
-          "Architecture and code quality",
-          "Performance and production readiness",
+          "Can customers see each other’s data?",
+          "Will it stay fast with more users?",
+          "Is it safe to keep building on?",
+          "Architecture, code quality, performance, and production readiness",
         ],
         outcome:
-          "A clear view of what’s solid, what’s risky, and what stands between you and launch.",
+          "For the part of the app we agree on: what’s solid, what’s risky, and what stands between you and launch.",
       },
     ],
   },
   {
     title: "Get the work done",
     pricing:
-      "Starting prices. The final cost depends on the size and state of your code.",
+      "Starting prices. The final price depends on the work involved.",
     startingAt: true,
     services: [
       {
@@ -65,11 +68,12 @@ export const serviceGroups: ServiceGroup[] = [
         price: 699,
         bestFor: "Your AI tool keeps going around in circles.",
         includes: [
-          "Bugs",
-          "Broken integrations",
-          "Other technical issues in the way",
+          "Bugs that keep coming back",
+          "Payments, logins, or other integrations that fail",
+          "Errors that only show up on the live site",
         ],
-        outcome: "Hands-on fixes, made in the app you already have.",
+        outcome: "The problems we agree on, fixed hands-on in your app.",
+        priceNote: "More integrations and more countries raise the price.",
       },
       {
         id: "ship-my-app",
@@ -88,7 +92,9 @@ export const serviceGroups: ServiceGroup[] = [
   },
 ];
 
-export const services = serviceGroups.flatMap((group) => group.services);
+export const services = serviceGroups.flatMap(({ services, startingAt }) =>
+  services.map((service) => ({ ...service, startingAt })),
+);
 
 export const lowestPrice = Math.min(...services.map(({ price }) => price));
 
@@ -99,6 +105,9 @@ const usd = new Intl.NumberFormat("en-US", {
 });
 
 export const formatPrice = (price: number) => usd.format(price);
+
+export const priceLabel = (startingAt: boolean) =>
+  startingAt ? "Starting at" : "Fixed price";
 
 /** Hash that opens the contact form with a service already chosen. */
 export const serviceHash = (id: string) => `ask-${id}`;

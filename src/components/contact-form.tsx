@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { serviceHash, services } from "@/content/services";
+import { useEffect, useRef, useState } from "react";
+import {
+  formatPrice,
+  priceLabel,
+  serviceHash,
+  services,
+} from "@/content/services";
 import {
   composeEmail,
   contactFields,
@@ -35,7 +40,15 @@ export function ContactForm({ email }: { email: string }) {
   const [isComposed, setIsComposed] = useState(false);
   const [copyState, setCopyState] = useState<CopyState>("idle");
 
-  // "Ask about this" links point at a service's radio button, so the browser
+  const fallbackRef = useRef<HTMLDivElement>(null);
+  const selectedService = services.find(({ name }) => name === service);
+
+  // The fallback appears below the button, which is often off screen.
+  useEffect(() => {
+    if (isComposed) fallbackRef.current?.scrollIntoView({ block: "nearest" });
+  }, [isComposed]);
+
+  // Links in the services list point at a service's radio button, so the browser
   // scrolls here and this selects it.
   useEffect(() => {
     function selectFromHash() {
@@ -136,6 +149,11 @@ export function ContactForm({ email }: { email: string }) {
             </label>
           ))}
         </div>
+        <p aria-live="polite" className="mt-3 text-small text-muted">
+          {selectedService
+            ? `${priceLabel(selectedService.startingAt)} ${formatPrice(selectedService.price)}. ${selectedService.bestFor}`
+            : "Describe the problem and we’ll work out which service fits."}
+        </p>
       </fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -147,7 +165,7 @@ export function ContactForm({ email }: { email: string }) {
         </Field>
       </div>
 
-      <Field name="message" label="What’s going wrong?" error={errors.message}>
+      <Field name="message" label="Tell me about your app and what you need" error={errors.message}>
         <textarea
           rows={6}
           placeholder="I built a booking app in Lovable. Payments work in test mode, but…"
@@ -162,14 +180,17 @@ export function ContactForm({ email }: { email: string }) {
         >
           Continue in your email app
         </button>
-        <p className="mt-3 text-small text-muted">
+        <p className="mt-3 max-w-[52ch] text-small text-muted">
           This opens an email to me with your answers filled in. Nothing is sent
           until you press send there.
         </p>
 
         <div role="status">
           {isComposed && (
-            <div className="mt-6 rounded-lg border border-line bg-paper p-4 sm:p-5">
+            <div
+              ref={fallbackRef}
+              className="mt-6 scroll-mb-6 rounded-lg border border-line bg-paper p-4 sm:p-5"
+            >
               <p className="font-medium">Didn’t your email app open?</p>
               <p className="mt-1">
                 Copy your message and send it to{" "}

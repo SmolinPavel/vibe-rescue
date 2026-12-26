@@ -24,7 +24,7 @@ export function Process() {
 
         <div className="self-start rounded-xl border border-line bg-paper p-6 sm:p-9 lg:p-10">
           <h2 className="title">Before you let any engineer in, me included</h2>
-          <p className="mt-2 max-w-[52ch] text-muted">
+          <p className="mt-2 max-w-[46ch] text-muted">
             Handing over a live app is a big step. Four habits keep you in
             control of it.
           </p>

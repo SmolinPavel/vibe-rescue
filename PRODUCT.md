@@ -40,6 +40,10 @@ Services and prices (source of truth: `src/content/services.ts`):
 | Fix My App | Starting at $699 | Hands-on work on bugs, broken integrations, and technical issues |
 | Ship My App | Starting at $1,999 | Preparing an existing application for production and launching it on the web or mobile app stores |
 
+Fix My App costs more when the app has more integrations or serves more countries (confirmed by Pavel).
+
+Pavel normally keeps the client’s existing code and repairs it rather than rebuilding from scratch (confirmed).
+
 Expertise: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, Supabase, React Native, Expo, AI agents and LLM-powered applications, Web3, blockchain, and wallet integrations.
 
 Constraints:
@@ -55,9 +59,11 @@ Open decisions:
 - Domain. Do not hardcode a production URL.
 - Pavel has not confirmed these working commitments, so they are left out. He is fine with that. Do not add them to the copy until he confirms them:
   - Scope and price are agreed before work starts.
-  - Clients are told when a smaller service would do, and rebuilds are not the default.
+  - Clients are told when a smaller service would do.
   - Work ends with a plain-English walkthrough.
   - Pavel uses AI coding tools himself.
+
+Pavel writes automated tests with his fixes, but asked not to mention it on the site for now.
 
 ## Brand Commitments
 

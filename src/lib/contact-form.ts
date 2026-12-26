@@ -21,7 +21,7 @@ export function validateContact(values: ContactValues): ContactErrors {
   }
 
   if (!values.message.trim()) {
-    errors.message = "Describe what’s going wrong.";
+    errors.message = "Describe your app and what you need.";
   } else if (values.message.trim().length < MIN_MESSAGE_LENGTH) {
     errors.message = "Add a little more detail. A sentence or two is enough.";
   }

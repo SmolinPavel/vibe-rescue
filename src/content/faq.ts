@@ -5,6 +5,11 @@ export const faqs = [
       "No. Tell me what you expected and what happened instead. Turning that into engineering is my job.",
   },
   {
+    question: "Will I have to start over?",
+    answer:
+      "Normally, no. I keep the code you have and repair it, rather than rebuild your app from scratch.",
+  },
+  {
     question: "Which AI tools do you work with?",
     answer:
       "Cursor, Lovable, Replit, Claude Code, Codex, and similar tools. What matters most is whether I can get to the code they produced.",
@@ -12,7 +17,7 @@ export const faqs = [
   {
     question: "What does “starting at” mean?",
     answer:
-      "Fix My App and Ship My App depend on the size and state of your code, so the listed price is the minimum. Describe your app and ask what yours would cost.",
+      "The listed price is the minimum. Fix My App costs more when the app has more integrations or serves more countries. Ship My App depends on the size and state of your code. Describe your app and ask what yours would cost.",
   },
   {
     question: "Can you guarantee the app stores will approve my app?",

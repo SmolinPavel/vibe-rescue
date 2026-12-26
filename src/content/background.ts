@@ -5,17 +5,13 @@ type ProofPoint = { title: string; detail: string; href?: string };
 /** Checkable facts shown under the hero. Past employers are not clients. */
 export const proofPoints: ProofPoint[] = [
   {
-    title: "10+ years",
-    detail: "Building web and mobile products professionally",
-  },
-  {
     title: site.product.name,
     detail: "My own product, live on iOS, Android, and the web",
     href: site.product.website,
   },
   {
     title: "Formerly at Pagoda",
-    detail: "Engineer working in the NEAR Protocol ecosystem",
+    detail: "Engineer in the ecosystem of NEAR Protocol, a blockchain platform",
   },
   {
     title: "Team leadership",

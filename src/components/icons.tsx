@@ -4,6 +4,15 @@ type IconProps = { className?: string };
 const MARKER_PATH =
   "M16 0a16 16 0 1 1 0 32H2.5A2.5 2.5 0 0 1 0 29.5V16A16 16 0 0 1 16 0Z";
 
+/** The bare marker shape, used as a bullet for a reported problem. */
+export function MarkerIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
+      <path d={MARKER_PATH} fill="currentColor" />
+    </svg>
+  );
+}
+
 type BrandMarkProps = IconProps & { size?: number };
 
 /** The brand mark: a review marker that has been resolved. Matches app/icon.svg. */

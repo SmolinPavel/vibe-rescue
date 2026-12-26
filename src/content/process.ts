@@ -5,11 +5,11 @@ export const steps = [
   },
   {
     title: "We pick the right service",
-    body: "I ask what I need to know, and we settle on what to look at and which service fits.",
+    body: "I reply by email with any questions, and we settle on what to look at and which service fits.",
   },
   {
     title: "I get to work",
-    body: "I investigate, review, fix, or launch, starting from the code you already have.",
+    body: "I investigate, review, fix, or help you launch, depending on what we agreed.",
   },
 ] as const;
 

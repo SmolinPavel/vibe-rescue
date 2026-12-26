@@ -108,11 +108,11 @@ Flat. Only physical or floating things cast a shadow: the iPhones, the markers, 
 
 ## Shapes
 
-Controls have 8px corners and panels 12px. The brand shape is a review marker, a circle with one tighter corner. It is the logo, the favicon, and the pins in the example app.
+Controls have 8px corners and panels 12px. The brand shape is a review marker, a circle with one tighter corner. It is the logo, the favicon, the pins in the example app, and the red bullet beside each common problem.
 
 ## Components
 
-- **Buttons:** solid ink on light, solid butter on deep, outlined for secondary actions. At least 44px tall. Buttons leading to the form use `site.callToAction`, shortened to "Get help" in the header below 64rem. "Ask about this" also selects a service.
+- **Buttons:** solid ink on light, solid butter on deep, outlined for secondary actions. At least 44px tall. Buttons leading to the form use `site.callToAction`, shortened to "Get help" in the header below 64rem. The buttons in the services list also select that service.
 - **Links:** butter underline that takes the text color on hover.
 - **Example app:** on large screens, notes list beside the app in one deep frame, with the open note expanded. Below 64rem only the open note shows, stuck to the bottom of the screen while the app scrolls behind it. Once a problem is fixed, moving on is the solid button and undoing is the quiet one.
 - **iPhone:** product screenshots sit in the `IPhone` component, which draws the body in CSS around the real screen.

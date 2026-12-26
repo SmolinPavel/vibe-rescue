@@ -23,6 +23,7 @@ export function Inspection() {
 
   const fixButtonRef = useRef<HTMLButtonElement>(null);
 
+  const selected = findings.find(({ id }) => id === selectedId)!;
   const isFixed = fixedIds.has(selectedId);
   const allFixed = fixedIds.size === findings.length;
   // Look forward from the open problem first, then wrap around to the start.
@@ -31,6 +32,8 @@ export function Inspection() {
     ...findings.slice(selectedIndex + 1),
     ...findings.slice(0, selectedIndex),
   ].find(({ id }) => !fixedIds.has(id));
+
+  const progress = `${fixedIds.size} of ${findings.length} fixed`;
 
   /** On small screens the app scrolls behind the note, so keep the part it is about in view. */
   function reveal(id: FindingId) {
@@ -51,7 +54,10 @@ export function Inspection() {
     fixButtonRef.current?.focus({ preventScroll: true });
   }
 
-  function toggleFixed() {
+  function toggleFixed(event: React.MouseEvent) {
+    // The second click of a double-click would undo the fix straight away.
+    if (event.detail > 1) return;
+
     const next = new Set(fixedIds);
     if (isFixed) {
       next.delete(selectedId);
@@ -71,6 +77,7 @@ export function Inspection() {
           selectedId={selectedId}
           fixedIds={fixedIds}
           onSelect={select}
+          onReveal={reveal}
         />
       </div>
 
@@ -83,10 +90,11 @@ export function Inspection() {
             className="size-8 rounded-full lg:size-9"
           />
           <h3 className="grow font-medium">Pavel’s notes</h3>
-          <p role="status" className="text-small tabular-nums text-foam">
-            {fixedIds.size} of {findings.length} fixed
-          </p>
+          <p className="text-small tabular-nums text-foam">{progress}</p>
         </div>
+        <p role="status" className="sr-only">
+          {isFixed && `${selected.fixedTitle}. ${selected.fix} ${progress}.`}
+        </p>
 
         <ol className="mt-3 min-h-38 sm:min-h-30 lg:mt-5 lg:min-h-0 lg:border-b lg:border-white/15">
           {findings.map((finding, index) => (
@@ -104,7 +112,7 @@ export function Inspection() {
         <div className="mt-auto pt-3 lg:pt-6">
           {allFixed && (
             <p className="mb-3 animate-appear font-medium lg:mb-4">
-              Same app. Now it’s ready for customers.
+              Same app. Three fewer surprises for its customers.
             </p>
           )}
           <div className="flex flex-wrap gap-3">
@@ -112,7 +120,7 @@ export function Inspection() {
               ref={fixButtonRef}
               type="button"
               onClick={toggleFixed}
-              className={`${buttonBase} ${isFixed ? quietButton : solidButton}`}
+              className={`${buttonBase} ${isFixed ? quietButton : solidButton} ${allFixed ? "order-last" : ""}`}
             >
               {isFixed ? "Undo the fix" : "Fix it"}
             </button>
@@ -155,13 +163,15 @@ function NoteItem({ finding, number, isOpen, isFixed, onOpen }: NoteItemProps) {
         type="button"
         aria-expanded={isOpen}
         onClick={onOpen}
-        className={`flex w-full items-start gap-3 text-left leading-snug transition-colors lg:py-4 ${
+        className={`flex w-full items-start gap-2.5 text-left leading-snug transition-colors lg:py-4 ${
           isOpen
             ? "text-lg font-semibold tracking-tight max-lg:pointer-events-none"
             : "cursor-pointer text-foam hover:text-white"
         }`}
       >
-        <Pin number={number} isFixed={isFixed} className="size-6 text-small" />
+        <span className="flex w-8 shrink-0 justify-center lg:w-9">
+          <Pin number={number} isFixed={isFixed} className="size-6 text-small" />
+        </span>
         <span className="text-balance">
           {isFixed ? finding.fixedTitle : finding.title}
         </span>
@@ -170,8 +180,7 @@ function NoteItem({ finding, number, isOpen, isFixed, onOpen }: NoteItemProps) {
       {isOpen && (
         <div
           key={isFixed ? "fixed" : "open"}
-          aria-live="polite"
-          className="animate-appear pl-9 leading-normal max-lg:mt-1.5 lg:pb-5"
+          className="animate-appear pl-10.5 lg:pl-11.5 leading-normal max-lg:mt-1.5 lg:pb-5"
         >
           {isFixed ? (
             <p>{finding.fix}</p>

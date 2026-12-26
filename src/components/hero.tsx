@@ -48,11 +48,11 @@ export function Hero() {
         />
       </div>
 
-      <ul className="mt-12 grid border-t border-line sm:grid-cols-2 sm:gap-x-10 md:mt-16 lg:grid-cols-4 lg:gap-x-8">
+      <ul className="mt-12 grid border-t border-line sm:grid-cols-3 sm:gap-x-8 md:mt-16">
         {proofPoints.map(({ title, detail, href }) => (
           <li
             key={title}
-            className="border-b border-line py-5 lg:border-0 lg:pb-0 lg:pt-6"
+            className="border-b border-line py-5 sm:border-0 sm:pb-0 sm:pt-6"
           >
             <p className="font-semibold">
               {href ? (
@@ -66,7 +66,7 @@ export function Hero() {
                 title
               )}
             </p>
-            <p className="mt-1 max-w-[30ch] text-small text-muted">{detail}</p>
+            <p className="mt-1 max-w-[34ch] text-small text-muted">{detail}</p>
           </li>
         ))}
       </ul>

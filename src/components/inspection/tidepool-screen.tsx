@@ -7,6 +7,8 @@ type TidepoolScreenProps = {
   selectedId: FindingId;
   fixedIds: ReadonlySet<FindingId>;
   onSelect: (id: FindingId) => void;
+  /** Scrolls a marker clear of the notes. */
+  onReveal: (id: FindingId) => void;
 };
 
 /** The example product. It is drawn as a real screen, but only the markers work. */
@@ -14,6 +16,7 @@ export function TidepoolScreen({
   selectedId,
   fixedIds,
   onSelect,
+  onReveal,
 }: TidepoolScreenProps) {
   const spotFixed = fixedIds.has("spot");
   const paymentFixed = fixedIds.has("payment");
@@ -24,6 +27,7 @@ export function TidepoolScreen({
     isSelected: selectedId === id,
     isFixed: fixedIds.has(id),
     onSelect,
+    onReveal,
   });
 
   /** Outlines the part of the screen that the open note is about. */
@@ -56,7 +60,7 @@ export function TidepoolScreen({
 
       <div className="grid grow gap-x-6 gap-y-6 p-4 @md:p-6 @lg:grid-cols-[1.1fr_1fr]">
         <div className="flex flex-col">
-          <PoolArt className="aspect-[12/5] w-full grow rounded-lg @lg:aspect-[4/3]" />
+          <PoolArt className="aspect-[7/2] @md:aspect-[12/5] w-full grow rounded-lg @lg:aspect-[4/3]" />
           <p className="mt-4 text-xl font-semibold leading-snug">
             Saturday beginners
           </p>
@@ -69,7 +73,7 @@ export function TidepoolScreen({
               first={
                 <>
                   <p className="font-semibold text-tide">1 spot left</p>
-                  <p className="text-small">2 people are paying now</p>
+                  <p className="text-small">2 people just paid for it</p>
                 </>
               }
               second={
