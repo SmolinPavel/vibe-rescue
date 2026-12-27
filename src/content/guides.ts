@@ -148,8 +148,8 @@ export const guides: Guide[] = [
       {
         title: "From a Lovable prototype to both app stores",
         paragraphs: [
-          "I worked on a project that began as a Lovable prototype. The prototype had done its job: it showed what the product should be. It needed to become a proper phone app, so I built it in React Native and launched it on the App Store and Google Play.",
-          "That was the right time to rebuild, because the prototype was becoming a phone app. If your app is staying on the web, I’d normally repair the code you have.",
+          "A client came with a Lovable prototype. My team and I turned it into a phone app and launched it on the App Store and Google Play. I was responsible for the whole job.",
+          "Rebuilding made sense there, because the prototype was becoming a phone app. If your app is staying on the web, I’d normally repair the code you have.",
         ],
       },
       {
