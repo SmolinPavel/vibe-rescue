@@ -28,9 +28,13 @@ export function Contact() {
             />
             <div>
               <p className="text-foam">Your message goes straight to me.</p>
-              <a href={`mailto:${site.email}`} className="text-link">
-                {site.email}
-              </a>
+              {/* Cloudflare hides addresses from crawlers unless these comments
+                  surround them, and React can't render comments itself. */}
+              <p
+                dangerouslySetInnerHTML={{
+                  __html: `<!--email_off--><a href="mailto:${site.email}" class="text-link">${site.email}</a><!--/email_off-->`,
+                }}
+              />
             </div>
           </div>
         </div>

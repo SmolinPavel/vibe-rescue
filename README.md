@@ -49,6 +49,17 @@ To run the form locally, put them in `.dev.vars` (ignored by git), then
 The production URL, used for canonical links,
 Open Graph tags, `robots.txt` and `sitemap.xml`, is `url` in `src/content/site.ts`.
 
+## Search and AI assistants
+
+- `src/app/page.tsx` sets the home page's title, description and canonical link.
+- Guides live in `src/content/guides.ts`. Adding one there creates its page and adds
+  it to the footer, `sitemap.xml` and `/llms.txt`. Check platform rules at the source
+  before changing a guide's `updated` date.
+- `src/lib/structured-data.ts` builds the JSON-LD, and `src/app/llms.txt/route.ts`
+  builds `/llms.txt`. Both read `src/content`, so prices stay in step.
+- `public/43bd76181a538fdb8a411839cb71c39c.txt` is the site's [IndexNow](https://www.indexnow.org) key,
+  used to tell Bing about new pages. It is public by design. Don't delete it.
+
 ## Deployment
 
 The site is a static export hosted on Cloudflare Pages at
@@ -75,6 +86,7 @@ Copy lives in `src/content`, separate from the components:
 | `process.ts`    | How it works, and the access advice               |
 | `faq.ts`        | Questions and answers                             |
 | `inspection.ts` | Problems in the example app                       |
+| `guides.ts`     | Guide pages, such as `/app-store-rejection`       |
 | `background.ts` | Proof points under the hero, areas of expertise   |
 
 Section headings and introductions sit in their components. Colors and shared
@@ -91,7 +103,7 @@ src/app/         Layout, page, global styles, icons, Open Graph image
 src/assets/      Portrait and product screenshots
 src/components/  Page sections and shared components
 src/content/     Editable site content
-src/lib/         Contact form validation and email composition
+src/lib/         Contact form logic and structured data
 ```
 
 Sections are Server Components. Only the example app, the mobile menu, and the

@@ -1,3 +1,4 @@
+import { guidePath, guides } from "@/content/guides";
 import { navigation, site } from "@/content/site";
 import { BrandMark } from "./icons";
 
@@ -7,6 +8,11 @@ const externalLinks = [
   { label: "GitHub", href: site.owner.github },
   { label: "LinkedIn", href: site.owner.linkedin },
 ];
+
+const guideLinks = guides.map(({ label, slug }) => ({
+  label,
+  href: guidePath(slug),
+}));
 
 export function SiteFooter() {
   return (
@@ -23,8 +29,9 @@ export function SiteFooter() {
               © {new Date().getFullYear()} {site.owner.name}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:gap-16">
-            <FooterNav label="On this page" links={navigation} />
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-[auto_auto_auto] lg:gap-16">
+            <FooterNav label="Overview" links={navigation} />
+            <FooterNav label="Guides" links={guideLinks} />
             <FooterNav label="Elsewhere" links={externalLinks} />
           </div>
         </div>

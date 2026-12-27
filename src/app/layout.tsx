@@ -5,27 +5,13 @@ import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
-const title = `${site.name} | ${site.tagline}`;
-
+// Canonical links and Open Graph URLs belong to each page: set here, every page
+// and the 404 would claim to be the home page.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  alternates: { canonical: "/" },
-  title,
-  description: site.description,
+  title: { default: site.name, template: `%s | ${site.name}` },
   authors: [{ name: site.owner.name, url: site.owner.website }],
-  openGraph: {
-    type: "website",
-    url: "/",
-    locale: "en_US",
-    siteName: site.name,
-    title,
-    description: site.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: site.description,
-  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
