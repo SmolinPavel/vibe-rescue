@@ -10,7 +10,10 @@ import {
 import {
   composeEmail,
   contactFields,
+  HONEYPOT,
   mailtoLink,
+  maxLengths,
+  UNDECIDED,
   validateContact,
   type ContactErrors,
   type ContactField,
@@ -19,34 +22,37 @@ import {
 
 const emptyForm: ContactValues = { name: "", email: "", message: "" };
 
-const UNDECIDED = "Not sure yet";
 const serviceOptions = [
   { id: "ask-undecided", name: UNDECIDED },
   ...services.map(({ id, name }) => ({ id: serviceHash(id), name })),
 ];
 
+type SendState = "idle" | "sending" | "sent" | "failed";
 type CopyState = "idle" | "copied" | "failed";
 
 const copyLabels: Record<CopyState, string> = {
   idle: "Copy message",
   copied: "Copied",
-  failed: "Couldn’t copy. Select the text above instead.",
+  failed: "Couldn’t copy. Select your text above instead.",
 };
 
 export function ContactForm({ email }: { email: string }) {
   const [values, setValues] = useState(emptyForm);
   const [service, setService] = useState(UNDECIDED);
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [isComposed, setIsComposed] = useState(false);
+  const [sendState, setSendState] = useState<SendState>("idle");
   const [copyState, setCopyState] = useState<CopyState>("idle");
 
-  const fallbackRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const selectedService = services.find(({ name }) => name === service);
 
-  // The fallback appears below the button, which is often off screen.
+  // The result appears below the button, which is often off screen.
   useEffect(() => {
-    if (isComposed) fallbackRef.current?.scrollIntoView({ block: "nearest" });
-  }, [isComposed]);
+    if (sendState === "sent" || sendState === "failed") {
+      resultRef.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [sendState]);
 
   // Links in the services list point at a service's radio button, so the browser
   // scrolls here and this selects it.
@@ -67,7 +73,7 @@ export function ContactForm({ email }: { email: string }) {
     const field = event.target.name as ContactField;
     const next = { ...values, [field]: event.target.value };
     setValues(next);
-    setIsComposed(false);
+    setSendState("idle");
 
     // Clear or update an error while it's being corrected, but never add new ones mid-typing.
     if (errors[field]) {
@@ -75,8 +81,9 @@ export function ContactForm({ email }: { email: string }) {
     }
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sendState === "sending") return;
     const nextErrors = validateContact(values);
     setErrors(nextErrors);
 
@@ -88,10 +95,28 @@ export function ContactForm({ email }: { email: string }) {
       return;
     }
 
-    // TODO: replace with a request once the contact backend exists.
-    setIsComposed(true);
+    setSendState("sending");
     setCopyState("idle");
-    window.location.assign(mailtoLink(email, composeEmail(values, service)));
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...values,
+          service,
+          [HONEYPOT]: honeypotRef.current?.value ?? "",
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.code);
+      setValues(emptyForm);
+      setSendState("sent");
+    } catch {
+      setSendState("failed");
+    }
   }
 
   async function copyMessage() {
@@ -109,6 +134,8 @@ export function ContactForm({ email }: { email: string }) {
     name: field,
     value: values[field],
     onChange: handleChange,
+    maxLength: maxLengths[field],
+    readOnly: sendState === "sending",
     required: true,
     "aria-invalid": Boolean(errors[field]),
     "aria-describedby": errors[field] ? `${field}-error` : undefined,
@@ -120,6 +147,7 @@ export function ContactForm({ email }: { email: string }) {
     // POST keeps form values out of the URL if submitted before hydration.
     <form
       method="post"
+      action="/api/contact"
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="contact-title"
@@ -139,9 +167,10 @@ export function ContactForm({ email }: { email: string }) {
                 name="service"
                 value={name}
                 checked={service === name}
+                disabled={sendState === "sending"}
                 onChange={() => {
                   setService(name);
-                  setIsComposed(false);
+                  setSendState("idle");
                 }}
                 className="absolute inset-0 scroll-mt-48 cursor-pointer appearance-none outline-none"
               />
@@ -173,36 +202,66 @@ export function ContactForm({ email }: { email: string }) {
         />
       </Field>
 
+      <div hidden>
+        <label htmlFor={HONEYPOT}>Leave this empty</label>
+        <input
+          ref={honeypotRef}
+          id={HONEYPOT}
+          name={HONEYPOT}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div>
         <button
           type="submit"
+          aria-disabled={sendState === "sending"}
           className="min-h-13 w-full cursor-pointer rounded-lg bg-ink px-6 py-3 font-medium text-white transition-[background-color,scale] active:scale-[0.99] hover:bg-ink-soft"
         >
-          Continue in your email app
+          {sendState === "sending" ? "Sending…" : "Send message"}
         </button>
         <p className="mt-3 max-w-[52ch] text-small text-muted">
-          This opens an email to me with your answers filled in. Nothing is sent
-          until you press send there.
+          Your message comes to my inbox. I’ll reply to the email address you
+          enter above.
         </p>
 
         <div role="status">
-          {isComposed && (
+          {sendState === "sent" && (
             <div
-              ref={fallbackRef}
+              ref={resultRef}
               className="mt-6 scroll-mb-6 rounded-lg border border-line bg-paper p-4 sm:p-5"
             >
-              <p className="font-medium">Didn’t your email app open?</p>
+              <p className="font-medium">Your message was sent</p>
+              <p className="mt-1">Thank you. I’ll reply by email.</p>
+            </div>
+          )}
+          {sendState === "failed" && (
+            <div
+              ref={resultRef}
+              className="mt-6 scroll-mb-6 rounded-lg border border-line bg-paper p-4 sm:p-5"
+            >
+              <p className="font-medium">Your message wasn’t sent</p>
               <p className="mt-1">
-                Copy your message and send it to{" "}
-                <strong className="font-medium">{email}</strong>.
+                Your answers are still here. Try again, or send them to{" "}
+                <strong className="font-medium">{email}</strong> yourself.
               </p>
-              <button
-                type="button"
-                onClick={copyMessage}
-                className="mt-3 min-h-11 cursor-pointer rounded-lg border border-ink px-4 text-small font-medium transition-colors hover:bg-butter"
-              >
-                {copyLabels[copyState]}
-              </button>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a
+                  href={mailtoLink(email, composeEmail(values, service))}
+                  className="inline-flex min-h-11 items-center rounded-lg border border-ink px-4 text-small font-medium transition-colors hover:bg-butter"
+                >
+                  Open in my email app
+                </a>
+                <button
+                  type="button"
+                  onClick={copyMessage}
+                  className="min-h-11 cursor-pointer rounded-lg border border-ink px-4 text-small font-medium transition-colors hover:bg-butter"
+                >
+                  {copyLabels[copyState]}
+                </button>
+              </div>
             </div>
           )}
         </div>
