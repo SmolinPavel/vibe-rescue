@@ -1,3 +1,4 @@
+import { guidePath } from "@/content/guides";
 import { problems } from "@/content/problems";
 import { MarkerIcon } from "./icons";
 
@@ -11,7 +12,7 @@ export function Problems() {
         </h2>
 
         <dl className="mt-10 border-t border-ink lg:mt-14">
-          {problems.map(({ symptom, diagnosis }) => (
+          {problems.map(({ symptom, diagnosis, guide }) => (
             <div
               key={symptom}
               className="grid gap-x-12 gap-y-2 border-b border-line py-6 md:grid-cols-2 lg:py-7"
@@ -22,6 +23,14 @@ export function Problems() {
               </dt>
               <dd className="max-w-[54ch] text-muted max-md:pl-6.5">
                 {diagnosis}
+                {guide && (
+                  <a
+                    href={guidePath(guide.slug)}
+                    className="text-link flex w-fit text-ink"
+                  >
+                    {guide.label}
+                  </a>
+                )}
               </dd>
             </div>
           ))}

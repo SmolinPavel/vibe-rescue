@@ -1,5 +1,6 @@
 import portrait from "@/assets/pavel-smolin.webp";
 import { faqs } from "@/content/faq";
+import { guidePath, type Guide } from "@/content/guides";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -73,4 +74,33 @@ export const homeJsonLd = {
       })),
     },
   ],
+};
+
+export const guideJsonLd = (guide: Guide) => {
+  const url = `${site.url}${guidePath(guide.slug)}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    headline: guide.heading,
+    description: guide.searchDescription,
+    image: `${site.url}/opengraph-image`,
+    inLanguage: "en",
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    author: {
+      "@type": "Person",
+      "@id": id("pavel-smolin"),
+      name: site.owner.name,
+      url: site.owner.website,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": id("organization"),
+      name: site.name,
+      url: `${site.url}/`,
+    },
+  };
 };

@@ -39,8 +39,10 @@ Open Graph tags, `robots.txt` and `sitemap.xml`, is `url` in `src/content/site.t
 
 ## Search and AI assistants
 
-- `src/app/page.tsx` sets the page title, description and canonical link. Each new
-  page needs its own, plus an entry in `src/app/sitemap.ts`.
+- `src/app/page.tsx` sets the home page's title, description and canonical link.
+- Guides live in `src/content/guides.ts`. Adding one there creates its page and adds
+  it to the footer, `sitemap.xml` and `/llms.txt`. Check platform rules at the source
+  before changing a guide's `updated` date.
 - `src/lib/structured-data.ts` builds the JSON-LD, and `src/app/llms.txt/route.ts`
   builds `/llms.txt`. Both read `src/content`, so prices stay in step.
 
@@ -70,6 +72,7 @@ Copy lives in `src/content`, separate from the components:
 | `process.ts`    | How it works, and the access advice               |
 | `faq.ts`        | Questions and answers                             |
 | `inspection.ts` | Problems in the example app                       |
+| `guides.ts`     | Guide pages, such as `/app-store-rejection`       |
 | `background.ts` | Proof points under the hero, areas of expertise   |
 
 Section headings and introductions sit in their components. Colors and shared

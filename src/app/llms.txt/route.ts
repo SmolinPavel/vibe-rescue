@@ -1,4 +1,5 @@
 import { faqs } from "@/content/faq";
+import { guidePath, guides } from "@/content/guides";
 import { problems } from "@/content/problems";
 import { formatPrice, priceLabel, services } from "@/content/services";
 import { site } from "@/content/site";
@@ -29,6 +30,15 @@ ${problems.map(({ symptom, diagnosis }) => `- ${symptom}: ${diagnosis}`).join("\
 ## Questions and answers
 
 ${faqs.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}
+
+## Guides
+
+${guides
+  .map(
+    ({ slug, label, searchDescription }) =>
+      `- [${label}](${site.url}${guidePath(slug)}): ${searchDescription}`,
+  )
+  .join("\n")}
 
 ## Links
 

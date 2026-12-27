@@ -34,10 +34,11 @@ export const site = {
   },
 } as const;
 
+/** Absolute, so the menu also works from the guide pages. */
 export const navigation = [
-  { label: "Example", href: "#example" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "How it works", href: "#process" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Example", href: "/#example" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "How it works", href: "/#process" },
+  { label: "FAQ", href: "/#faq" },
 ] as const;
