@@ -78,9 +78,11 @@ Pavel writes automated tests with his fixes, but asked not to mention it on the 
 - Council AI Advisors, live at https://trycouncil.app, on the [App Store](https://apps.apple.com/app/id6784797158), and on [Google Play](https://play.google.com/store/apps/details?id=com.isingwithaz.council).
 - Former engineer at Pagoda, working in the NEAR Protocol ecosystem. Pagoda is a past employer, never a client or an endorsement.
 - Experience leading engineering teams.
+- Pavel and his team turned a client's Lovable prototype into a React Native app and launched it on the App Store and Google Play. Pavel was fully responsible for the delivery. The client must not be named, and the site gives no identifying details.
+- Council was rejected once by each store in September 2026, and both were resolved. Google Play: the installed icon didn't match the listing. App Store: guideline 2.1(b), a purchase failed in review, and the same build was resubmitted with evidence.
 - Contact address, confirmed: `hello@pavelsmolin.com`
 - Personal site: https://pavelsmolin.com
-- Portrait of Pavel, from pavelsmolin.com, approved for this site: `src/assets/pavel-smolin.jpg` and `src/assets/pavel-smolin-face.jpg` (cropped only).
+- Portrait of Pavel, from pavelsmolin.com, approved for this site: `src/assets/pavel-smolin.webp` and `src/assets/pavel-smolin-face.jpg` (cropped only).
 - Council app screens, from its App Store listing: `src/assets/council-*.webp` (cropped to the screen only), approved for this site. Always shown in an iPhone, never a generic or Android device.
 
 Not available, and not to be invented: testimonials, client logos, client projects, case studies, revenue figures, statistics. The booking app in the example is fictional and labeled as made up.

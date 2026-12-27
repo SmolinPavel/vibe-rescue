@@ -1,5 +1,12 @@
+type Problem = {
+  symptom: string;
+  diagnosis: string;
+  /** A guide that goes deeper, by slug. */
+  guide?: { slug: string; label: string };
+};
+
 /** What founders notice, and what is usually behind it. */
-export const problems = [
+export const problems: Problem[] = [
   {
     symptom: "Every AI fix breaks something else",
     diagnosis:
@@ -19,15 +26,23 @@ export const problems = [
     symptom: "People can see each other’s data",
     diagnosis:
       "The screens hide it and the database doesn’t. Access rules were skipped or switched off.",
+    guide: {
+      slug: "code-review-before-launch",
+      label: "Check your app before launch",
+    },
   },
   {
     symptom: "The App Store said no",
     diagnosis:
       "Often it’s account deletion, in-app purchases, permissions, or privacy details.",
+    guide: {
+      slug: "app-store-rejection",
+      label: "What to do after a rejection",
+    },
   },
   {
     symptom: "It was fast with ten users",
     diagnosis:
       "Pages load far more data than they show, and every new user makes it worse.",
   },
-] as const;
+];
