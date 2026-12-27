@@ -80,7 +80,7 @@ Pavel writes automated tests with his fixes, but asked not to mention it on the 
 - Experience leading engineering teams.
 - Contact address, confirmed: `hello@pavelsmolin.com`
 - Personal site: https://pavelsmolin.com
-- Portrait of Pavel, from pavelsmolin.com, approved for this site: `src/assets/pavel-smolin.jpg` and `src/assets/pavel-smolin-face.jpg` (cropped only).
+- Portrait of Pavel, from pavelsmolin.com, approved for this site: `src/assets/pavel-smolin.webp` and `src/assets/pavel-smolin-face.jpg` (cropped only).
 - Council app screens, from its App Store listing: `src/assets/council-*.webp` (cropped to the screen only), approved for this site. Always shown in an iPhone, never a generic or Android device.
 
 Not available, and not to be invented: testimonials, client logos, client projects, case studies, revenue figures, statistics. The booking app in the example is fictional and labeled as made up.

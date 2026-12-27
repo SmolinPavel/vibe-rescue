@@ -37,6 +37,13 @@ The site runs at [http://localhost:3000](http://localhost:3000).
 No environment variables are needed. The production URL, used for canonical links,
 Open Graph tags, `robots.txt` and `sitemap.xml`, is `url` in `src/content/site.ts`.
 
+## Search and AI assistants
+
+- `src/app/page.tsx` sets the page title, description and canonical link. Each new
+  page needs its own, plus an entry in `src/app/sitemap.ts`.
+- `src/lib/structured-data.ts` builds the JSON-LD, and `src/app/llms.txt/route.ts`
+  builds `/llms.txt`. Both read `src/content`, so prices stay in step.
+
 ## Deployment
 
 The site is a static export hosted on Cloudflare Pages at
@@ -78,7 +85,7 @@ src/app/         Layout, page, global styles, icons, Open Graph image
 src/assets/      Portrait and product screenshots
 src/components/  Page sections and shared components
 src/content/     Editable site content
-src/lib/         Contact form validation and email composition
+src/lib/         Contact form logic and structured data
 ```
 
 Sections are Server Components. Only the example app, the mobile menu, and the

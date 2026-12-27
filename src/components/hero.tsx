@@ -1,5 +1,5 @@
 import Image from "next/image";
-import portrait from "@/assets/pavel-smolin.jpg";
+import portrait from "@/assets/pavel-smolin.webp";
 import { proofPoints } from "@/content/background";
 import { formatPrice, lowestPrice } from "@/content/services";
 import { site } from "@/content/site";

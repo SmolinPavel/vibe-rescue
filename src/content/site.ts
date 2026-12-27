@@ -9,6 +9,11 @@ export const site = {
   ],
   description:
     "Pavel Smolin, a software engineer with 10+ years of experience, helps founders turn AI-built prototypes into reliable, production-ready apps.",
+  /** Page title in search results: says what the service does, unlike the tagline. */
+  searchTitle: "Fix and launch your vibe-coded app",
+  /** Search result snippet. The lowest price is added after it. */
+  searchDescription:
+    "Stuck with an app built in Lovable, Cursor, or Replit? Software engineer Pavel Smolin fixes bugs, reviews code, and helps you launch.",
   /** Canonical production URL. Preview deployments point here too, on purpose. */
   url: "https://vibe-rescue.com",
   email: "hello@pavelsmolin.com",
