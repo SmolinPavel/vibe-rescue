@@ -17,6 +17,8 @@ export const site = {
   /** Canonical production URL. Preview deployments point here too, on purpose. */
   url: "https://vibe-rescue.com",
   email: "hello@pavelsmolin.com",
+  /** Google Analytics measurement ID. Public by design: every visitor's browser sees it. */
+  analyticsId: "G-SSNJ8G0CJ9",
   /** The one label used for every button that leads to the contact form. */
   callToAction: "Get help with my app",
   owner: {
