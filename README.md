@@ -34,7 +34,19 @@ The site runs at [http://localhost:3000](http://localhost:3000).
 
 ## Configuration
 
-No environment variables are needed. The production URL, used for canonical links,
+The contact form needs these in Cloudflare Pages, under **Settings > Variables
+and secrets**. Redeploy after changing them.
+
+| Name             | Required | What it is                                           |
+| ---------------- | -------- | ---------------------------------------------------- |
+| `RESEND_API_KEY` | Yes      | Resend API key, stored as a secret                   |
+| `CONTACT_FROM`   | No       | Sender, on a domain verified in Resend. Defaults to `Vibe Rescue <contact@pavelsmolin.com>` |
+| `CONTACT_TO`     | No       | Recipient. Defaults to `email` in `src/content/site.ts` |
+
+To run the form locally, put them in `.dev.vars` (ignored by git), then
+`pnpm build && pnpm start`. `pnpm dev` doesn't run the function.
+
+The production URL, used for canonical links,
 Open Graph tags, `robots.txt` and `sitemap.xml`, is `url` in `src/content/site.ts`.
 
 ## Deployment
@@ -48,8 +60,8 @@ The site is a static export hosted on Cloudflare Pages at
 - To roll back, open an earlier production deployment in the Cloudflare dashboard
   and choose **Rollback to this deployment**.
 
-Response headers are set in `public/_headers`. A future contact API can be added
-as a Pages Function in `functions/`.
+Response headers are set in `public/_headers`. The contact
+form's API is a Pages Function in `functions/`.
 
 ## Editing content
 
@@ -72,6 +84,7 @@ the business facts and [DESIGN.md](DESIGN.md) explains the design system.
 ## Project structure
 
 ```text
+functions/       Cloudflare Pages Function behind the contact form
 assets/fonts/    Font used to render the Open Graph image
 public/          Files copied as they are, including Cloudflare's `_headers`
 src/app/         Layout, page, global styles, icons, Open Graph image
@@ -86,6 +99,7 @@ contact form run as Client Components.
 
 ## Status
 
-The contact form has no backend yet. It validates input, then opens an email with
-the answers filled in, which the visitor sends from their own email app. The form
-backend, analytics, and payments are planned as separate stages.
+The contact form posts to `functions/api/contact.ts`, a Cloudflare Pages Function
+that sends the message through [Resend](https://resend.com). If that fails, the
+form says so and offers the visitor's own email app instead. Analytics and
+payments are planned as separate stages.

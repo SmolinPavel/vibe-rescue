@@ -7,6 +7,17 @@ export type ContactErrors = Partial<Record<ContactField, string>>;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_MESSAGE_LENGTH = 20;
 
+export const maxLengths: Record<ContactField, number> = {
+  name: 120,
+  email: 200,
+  message: 5000,
+};
+
+export const UNDECIDED = "Not sure yet";
+
+/** Hidden field that people leave empty and simple bots fill in. */
+export const HONEYPOT = "fax_number";
+
 export function validateContact(values: ContactValues): ContactErrors {
   const errors: ContactErrors = {};
 
@@ -26,10 +37,16 @@ export function validateContact(values: ContactValues): ContactErrors {
     errors.message = "Add a little more detail. A sentence or two is enough.";
   }
 
+  for (const field of contactFields) {
+    if (values[field].trim().length > maxLengths[field]) {
+      errors[field] = `Keep this under ${maxLengths[field]} characters.`;
+    }
+  }
+
   return errors;
 }
 
-/** Builds the email a visitor sends from their own email app. */
+/** Builds the email, whether the site sends it or the visitor does. */
 export function composeEmail(values: ContactValues, serviceName: string) {
   return {
     subject: `Vibe Rescue: ${serviceName}`,

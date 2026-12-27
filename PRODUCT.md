@@ -51,9 +51,9 @@ Constraints:
 - All website content is in English.
 - The brand name, prices, and service information must stay easy to edit.
 - The repository is public. It must never contain secrets.
-- The contact form collects name, email, and a description of the problem. It also lets visitors pick a service. It has no backend: a valid form opens a prefilled email in the visitor's own email app, with a copy option as a fallback. It must not simulate a successful submission.
+- The contact form collects name, email, and a description of the problem. It also lets visitors pick a service. A Cloudflare Pages Function (`functions/api/contact.ts`) emails it to Pavel through Resend. If sending fails, the form says so and offers the visitor's own email app or a copy option. It must not simulate a successful submission.
 - The site is a static export on Cloudflare Pages. The production domain is `vibe-rescue.com`.
-- Form backend, analytics, and payments are separate later stages. No database, authentication, or paid external services for now.
+- Analytics and payments are separate later stages. No database, authentication, or paid external services for now.
 
 Open decisions:
 
