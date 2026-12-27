@@ -45,6 +45,8 @@ Open Graph tags, `robots.txt` and `sitemap.xml`, is `url` in `src/content/site.t
   before changing a guide's `updated` date.
 - `src/lib/structured-data.ts` builds the JSON-LD, and `src/app/llms.txt/route.ts`
   builds `/llms.txt`. Both read `src/content`, so prices stay in step.
+- `public/43bd76181a538fdb8a411839cb71c39c.txt` is the site's [IndexNow](https://www.indexnow.org) key,
+  used to tell Bing about new pages. It is public by design. Don't delete it.
 
 ## Deployment
 
