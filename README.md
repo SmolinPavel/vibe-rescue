@@ -113,5 +113,8 @@ contact form run as Client Components.
 
 The contact form posts to `functions/api/contact.ts`, a Cloudflare Pages Function
 that sends the message through [Resend](https://resend.com). If that fails, the
-form says so and offers the visitor's own email app instead. Analytics and
-payments are planned as separate stages.
+form says so and offers the visitor's own email app instead. Payments are
+planned as a separate stage.
+
+Google Analytics counts visits and sent enquiries (`generate_lead`), on the live
+domain only. The measurement ID is `analyticsId` in `src/content/site.ts`.
