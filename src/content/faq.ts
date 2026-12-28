@@ -15,6 +15,11 @@ export const faqs = [
       "Cursor, Lovable, Replit, Claude Code, Codex, and similar tools. What matters most is whether I can get to the code they produced.",
   },
   {
+    question: "How do I give an engineer access safely?",
+    answer:
+      "Take a backup first. Invite the person to each project instead of sharing passwords, and keep the code, domain, database, payments, and store listings in your own name. When the work is done, remove their access and replace any secret keys you shared. Do this with any engineer, me included.",
+  },
+  {
     question: "What does “starting at” mean?",
     answer:
       "The listed price is the minimum. Fix My App costs more when the app has more integrations or serves more countries. Ship My App depends on the size and state of your code. Describe your app and ask what yours would cost.",

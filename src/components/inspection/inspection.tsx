@@ -71,7 +71,7 @@ export function Inspection() {
   return (
     // On small screens the notes stick to the bottom while the app scrolls behind them. The
     // paired margins stop them from covering the top of the app.
-    <div className="mt-10 flex flex-col lg:mt-14 lg:grid lg:grid-cols-[20rem_1fr] lg:rounded-xl lg:bg-deep lg:p-5 xl:grid-cols-[23rem_1fr]">
+    <div className="mt-7 flex max-w-[66rem] flex-col lg:mt-8 lg:grid lg:grid-cols-[20rem_1fr] lg:rounded-xl lg:bg-deep lg:p-5">
       <div className="-mb-80 lg:mb-0">
         <TidepoolScreen
           selectedId={selectedId}

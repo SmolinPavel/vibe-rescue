@@ -83,11 +83,11 @@ Copy lives in `src/content`, separate from the components:
 | `site.ts`       | Brand name, tagline, contact email, links         |
 | `services.ts`   | Services, descriptions, prices                    |
 | `problems.ts`   | Problems section                                  |
-| `process.ts`    | How it works, and the access advice               |
+| `process.ts`    | What happens after someone gets in touch          |
 | `faq.ts`        | Questions and answers                             |
 | `inspection.ts` | Problems in the example app                       |
 | `guides.ts`     | Guide pages, such as `/app-store-rejection`       |
-| `background.ts` | Proof points under the hero, areas of expertise   |
+| `track-record.ts` | Council's store rejections, Pavel's background |
 
 Section headings and introductions sit in their components. Colors and shared
 type styles are defined in `src/app/globals.css`. [PRODUCT.md](PRODUCT.md) records

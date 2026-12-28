@@ -1,5 +1,6 @@
 import Image from "next/image";
 import face from "@/assets/pavel-smolin-face.jpg";
+import { steps } from "@/content/process";
 import { site } from "@/content/site";
 import { ContactForm } from "./contact-form";
 
@@ -19,7 +20,15 @@ export function Contact() {
             What does your app do? What did you build it with? What goes wrong,
             and when? That’s all I need to start.
           </p>
-          <div className="mt-8 flex items-center gap-4 lg:mt-12">
+          <h3 className="mt-8 font-semibold lg:mt-10">What happens next</h3>
+          <ol className="mt-3 max-w-[44ch] list-decimal space-y-2 pl-5 text-foam">
+            {steps.map((step) => (
+              <li key={step} className="pl-1.5">
+                {step}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex items-center gap-4 lg:mt-10">
             <Image
               src={face}
               alt=""

@@ -54,7 +54,7 @@ function FooterNav({ label, links }: FooterNavProps) {
           <li key={link.href}>
             <a
               href={link.href}
-              className="inline-flex min-h-11 items-center hover:text-white hover:underline"
+              className="inline-flex min-h-11 items-center py-1.5 hover:text-white hover:underline"
             >
               {link.label}
             </a>

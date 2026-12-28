@@ -82,8 +82,8 @@ The site reads like the work of a careful engineer: quiet surfaces, exact type, 
 
 Warm paper and deep teal carry the page. Butter is the brand accent.
 
-- **Paper and surface:** page background, and white for the example app, the form, and one alternate section.
-- **Deep:** two full-width sections (About, Contact with the footer) and the frame around the example app.
+- **Paper and surface:** page background, and white for the example app, the form, and the panels.
+- **Deep:** two full-width sections (Track record, Contact with the footer) and the frame around the example app.
 - **Ink and muted:** primary and secondary text on light. **Foam** is secondary text on deep.
 - **Line and control:** hairline dividers, and the darker border that form controls and outlined buttons need.
 - **Tide:** belongs to Tidepool, the example app. Never use it for Vibe Rescue itself.
@@ -96,11 +96,11 @@ Warm paper and deep teal carry the page. Butter is the brand accent.
 
 One family, **Geist**, in two weights for headings and emphasis (600, 500) and one for reading (400). Hierarchy comes from size, tracking, and the step from ink to muted. Larger text gets tighter tracking.
 
-The tagline always sets as two lines. Body lines stay under 60 `ch`. Use the `heading` and `title` utilities, `text-lead`, and `text-small` rather than one-off sizes.
+The tagline always sets as two lines. Body lines stay under 60 `ch`. Use the `heading`, `subheading` and `title` utilities, `text-lead`, and `text-small` rather than one-off sizes.
 
 ## Layout
 
-One container, up to 80rem wide. Sections share the `section-space` utility, 4.5 to 8rem of vertical padding. Lists of content are ruled rows, not cards: an ink rule opens a list and hairlines divide it. Panels are reserved for things that are objects: the example app, the form, the access advice.
+One container, up to 80rem wide. Sections share the `section-space` utility, 4.5 to 8rem of vertical padding. Neighboring sections should not share a layout. Panels are reserved for things that are objects: the rejection records, the services comparison, the example app, the form. Ruled rows are for the FAQ only.
 
 ## Elevation & Depth
 
@@ -114,7 +114,9 @@ Controls have 8px corners and panels 12px. The brand shape is a review marker, a
 
 - **Buttons:** solid ink on light, solid butter on deep, outlined for secondary actions. At least 44px tall. Buttons leading to the form use `site.callToAction`, shortened to "Get help" in the header below 64rem. The buttons in the services list also select that service.
 - **Links:** butter underline that takes the text color on hover.
-- **Example app:** on large screens, notes list beside the app in one deep frame, with the open note expanded. Below 64rem only the open note shows, stuck to the bottom of the screen while the app scrolls behind it. Once a problem is fixed, moving on is the solid button and undoing is the quiet one.
+- **Rejection record:** a white panel on deep. A red marker opens it, a green check closes it, and both records share their rows so the same line sits side by side.
+- **Services comparison:** four columns that share their rows from 64rem, two by two from 48rem, stacked below that.
+- **Example app:** supporting material, so it uses a `subheading` and stays narrower than the page. On large screens, notes list beside the app in one deep frame, with the open note expanded. Below 64rem only the open note shows, stuck to the bottom of the screen while the app scrolls behind it. Once a problem is fixed, moving on is the solid button and undoing is the quiet one.
 - **iPhone:** product screenshots sit in the `IPhone` component, which draws the body in CSS around the real screen.
 - **Form fields:** 1px control border, red border and a message with a way to recover on error.
 - **Focus:** a 2px ring, ink on light surfaces and butter on deep ones.
@@ -124,7 +126,7 @@ Controls have 8px corners and panels 12px. The brand shape is a review marker, a
 
 ### Do:
 
-- **Do** show real screens and photographs, and label anything made up.
+- **Do** lead with real work. Show real screens and photographs, and keep anything made up below them and labeled.
 - **Do** write headings a founder would say out loud.
 - **Do** say whether a price is fixed or a starting point next to the price itself.
 

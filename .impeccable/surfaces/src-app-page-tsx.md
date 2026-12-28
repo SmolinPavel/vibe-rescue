@@ -15,9 +15,9 @@ Open decisions: reply time, turnaround, payment terms, domain.
 
 ## Direction contract
 
-- **THESIS:** A senior engineer's own site, not an agency page. It shows how Pavel thinks by letting the visitor open and fix three problems in a believable app.
-- **OWN-WORLD:** Warm paper, deep teal, and one small yellow accent taken from the sweater in Pavel's photo. Red only marks a problem, green only a fix. Geist throughout. Content sits in ruled rows. The review marker is logo, favicon, and pin. Tidepool, the example app, keeps its own blue identity.
-- **STORY:** I understand the offer and see who is behind it; I see how he thinks; my problem is on the list; he has shipped his own product; I know the price and what I get; I can write to him.
-- **FIRST VIEWPORT:** Paper background. Tagline in two lines at left with introduction, primary button, and services link; portrait at right. Four checkable facts in a ruled row beneath.
+- **THESIS:** A senior engineer's own site, not an agency page. It proves he can take a prototype to production with what really happened: two store rejections, both resolved, and an app anyone can open. The made-up example app comes later, as support.
+- **OWN-WORLD:** Warm paper, deep teal, and one small yellow accent taken from the sweater in Pavel's photo. Red only marks a problem, green only a fix. Geist throughout. The review marker is logo, favicon, and pin. Tidepool, the example app, keeps its own blue identity.
+- **STORY:** I understand the offer and see who is behind it; he has shipped his own product and got it past two rejections; my problem is on the list; I can try how he thinks; I know the price and what I get; I can write to him.
+- **FIRST VIEWPORT:** Paper background. Tagline in two lines at left with introduction, primary button, and services link; portrait at right. The track record section follows directly.
 - **FORM:** Pinned by Pavel's refinement brief of December 2026: light neutral palette, restrained type, selective yellow, two-column hero.
 - **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

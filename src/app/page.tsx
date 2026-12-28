@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { Example } from "@/components/inspection/example";
 import { JsonLd } from "@/components/json-ld";
 import { Problems } from "@/components/problems";
-import { Process } from "@/components/process";
 import { Services } from "@/components/services";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
+import { TrackRecord } from "@/components/track-record";
 import { formatPrice, lowestPrice } from "@/content/services";
 import { site } from "@/content/site";
 import { homeJsonLd } from "@/lib/structured-data";
@@ -37,11 +36,10 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Example />
+        <TrackRecord />
         <Problems />
-        <About />
+        <Example />
         <Services />
-        <Process />
         <Faq />
         <Contact />
       </main>
