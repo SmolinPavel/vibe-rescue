@@ -7,7 +7,6 @@ import {
   serviceHash,
   services,
 } from "@/content/services";
-import { trackLead } from "@/lib/analytics";
 import {
   composeEmail,
   contactFields,
@@ -115,7 +114,6 @@ export function ContactForm({ email }: { email: string }) {
       if (!response.ok || !result.ok) throw new Error(result.code);
       setValues(emptyForm);
       setSendState("sent");
-      trackLead(service);
     } catch {
       setSendState("failed");
     }

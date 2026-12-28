@@ -116,5 +116,6 @@ that sends the message through [Resend](https://resend.com). If that fails, the
 form says so and offers the visitor's own email app instead. Payments are
 planned as a separate stage.
 
-Google Analytics counts visits and sent enquiries (`generate_lead`), on the live
-domain only. The measurement ID is `analyticsId` in `src/content/site.ts`.
+Cloudflare Web Analytics counts visits without cookies. It is switched on in the
+Cloudflare dashboard, which adds its script to the pages, so there is no code for
+it here. Enquiries are counted from the inbox.

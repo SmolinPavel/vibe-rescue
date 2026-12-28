@@ -53,7 +53,7 @@ Constraints:
 - The repository is public. It must never contain secrets.
 - The contact form collects name, email, and a description of the problem. It also lets visitors pick a service. A Cloudflare Pages Function (`functions/api/contact.ts`) emails it to Pavel through Resend. If sending fails, the form says so and offers the visitor's own email app or a copy option. It must not simulate a successful submission.
 - The site is a static export on Cloudflare Pages. The production domain is `vibe-rescue.com`.
-- Google Analytics counts visits and sent enquiries on the live domain only, and never receives what visitors type. Payments are a separate later stage. No database, authentication, or paid external services for now.
+- Cloudflare Web Analytics counts visits without cookies, so the site has no cookie banner. Adding anything that sets non-essential cookies would need one. Payments are a separate later stage. No database, authentication, or paid external services for now.
 
 Open decisions:
 
