@@ -17,6 +17,9 @@ export const site = {
   /** Canonical production URL. Preview deployments point here too, on purpose. */
   url: "https://vibe-rescue.com",
   email: "hello@pavelsmolin.com",
+  /** How soon Pavel usually answers. Reads after "usually". */
+  replyTime: "within an hour",
+  privacyPath: "/privacy",
   /** The one label used for every button that leads to the contact form. */
   callToAction: "Get help with my app",
   owner: {
@@ -37,7 +40,7 @@ export const site = {
 /** Absolute, so the menu also works from the guide pages. */
 export const navigation = [
   { label: "My work", href: "/#work" },
-  { label: "Example", href: "/#example" },
+  { label: "Example app", href: "/#example" },
   { label: "Services", href: "/#services" },
   { label: "FAQ", href: "/#faq" },
 ] as const;

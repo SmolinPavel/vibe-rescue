@@ -11,16 +11,22 @@ export function Contact() {
       aria-labelledby="contact-title"
       className="surface-deep section-space"
     >
-      <div className="shell grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.2fr] xl:gap-x-28">
+      <div className="shell grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.2fr] lg:grid-rows-[auto_1fr] xl:gap-x-28">
         <div>
           <h2 id="contact-title" className="heading">
             Tell me what’s stuck
           </h2>
           <p className="mt-5 max-w-[40ch] text-lead text-foam">
-            What does your app do? What did you build it with? What goes wrong,
-            and when? That’s all I need to start.
+            A few sentences are all I need to start. You don’t have to know the
+            technical words.
           </p>
-          <h3 className="mt-8 font-semibold lg:mt-10">What happens next</h3>
+        </div>
+        {/* Comes before the details, so phones reach the form first. */}
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <ContactForm email={site.email} />
+        </div>
+        <div>
+          <h3 className="font-semibold">What happens next</h3>
           <ol className="mt-3 max-w-[44ch] list-decimal space-y-2 pl-5 text-foam">
             {steps.map((step) => (
               <li key={step} className="pl-1.5">
@@ -47,7 +53,6 @@ export function Contact() {
             </div>
           </div>
         </div>
-        <ContactForm email={site.email} />
       </div>
     </section>
   );

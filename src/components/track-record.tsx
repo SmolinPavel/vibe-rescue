@@ -1,4 +1,6 @@
+import councilAskSmall from "@/assets/council-ask-small.webp";
 import councilAsk from "@/assets/council-ask.webp";
+import councilVerdictSmall from "@/assets/council-verdict-small.webp";
 import councilVerdict from "@/assets/council-verdict.webp";
 import { guidePath } from "@/content/guides";
 import { site } from "@/content/site";
@@ -20,7 +22,7 @@ export function TrackRecord() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="surface-deep section-space mt-14 lg:mt-20"
+      className="surface-deep section-space"
     >
       <div className="shell">
         <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_auto]">
@@ -50,12 +52,14 @@ export function TrackRecord() {
           <div className="mx-auto flex gap-[clamp(1rem,3vw,2rem)]">
             <IPhone
               screen={councilAsk}
+              smallScreen={councilAskSmall}
               alt="Council on an iPhone: the start screen, where you ask a question"
               sizes={phoneSizes}
               className="w-[38vw] max-w-52 xl:w-60 xl:max-w-none"
             />
             <IPhone
               screen={councilVerdict}
+              smallScreen={councilVerdictSmall}
               alt="Council on an iPhone: the final recommendation"
               sizes={phoneSizes}
               className="mt-10 w-[38vw] max-w-52 xl:w-60 xl:max-w-none"
@@ -63,23 +67,45 @@ export function TrackRecord() {
           </div>
         </div>
 
-        <ul className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-2 lg:grid-rows-[repeat(5,auto)]">
+        <div className="mt-14 grid gap-x-5 gap-y-4 lg:mt-20 lg:grid-cols-2">
+          <h3 className="subheading max-w-[22ch]">
+            I’ve done it for a client too, starting from a Lovable prototype.
+          </h3>
+          <div className="max-w-[48ch]">
+            <p className="text-lead text-foam">
+              My team and I turned it into a phone app and launched it on the
+              App Store and Google Play. I was responsible for the whole job.
+            </p>
+            <p className="mt-4 text-foam">
+              That one was a rebuild, because the prototype was becoming a
+              phone app. If yours is staying on the web, I’d normally repair
+              the code you have.
+            </p>
+            <a href={guidePath("fix-lovable-app")} className="text-link mt-2">
+              Getting a Lovable app launched
+            </a>
+          </div>
+        </div>
+
+        <h3 className="subheading mt-14 lg:mt-20">
+          What each store said, and what I did
+        </h3>
+        <ul className="mt-6 grid gap-5 lg:mt-8 lg:grid-cols-2 lg:grid-rows-[repeat(4,auto)]">
           {rejections.map((rejection) => (
             <li
               key={rejection.store}
-              className="grid gap-y-5 rounded-xl bg-white p-6 text-ink sm:p-8 lg:row-span-5 lg:grid-rows-subgrid"
+              className="grid gap-y-5 rounded-xl bg-white p-6 text-ink sm:p-8 lg:row-span-4 lg:grid-rows-subgrid"
             >
               <div>
-                <h3 className="title flex items-center gap-3">
+                <h4 className="title flex items-center gap-3">
                   <MarkerIcon className="size-3.5 shrink-0 text-problem" />
                   {rejection.store} said no
-                </h3>
+                </h4>
                 <p className="mt-1 text-small text-muted">
                   {rejection.submission}
                 </p>
               </div>
               <Detail term="What they said">{rejection.reason}</Detail>
-              <Detail term="What was wrong">{rejection.cause}</Detail>
               <Detail term="What I did">{rejection.response}</Detail>
               <p className="flex items-center gap-2.5 self-end border-t border-line pt-5 font-semibold text-fixed">
                 <CheckIcon className="size-5 shrink-0" />
@@ -91,21 +117,6 @@ export function TrackRecord() {
         <a href={guidePath("app-store-rejection")} className="text-link mt-4">
           What to do if a store rejects yours
         </a>
-
-        <div className="mt-14 grid gap-x-5 gap-y-4 lg:mt-20 lg:grid-cols-2">
-          <h3 className="subheading max-w-[22ch]">
-            I’ve done it for a client too, starting from a Lovable prototype.
-          </h3>
-          <div className="max-w-[48ch]">
-            <p className="text-lead text-foam">
-              My team and I turned it into a phone app and launched it on the
-              App Store and Google Play. I was responsible for the whole job.
-            </p>
-            <a href={guidePath("fix-lovable-app")} className="text-link mt-2">
-              Getting a Lovable app launched
-            </a>
-          </div>
-        </div>
 
         <dl className="mt-14 grid gap-x-10 gap-y-7 border-t border-white/20 pt-8 md:grid-cols-3 lg:mt-20">
           {background.map(({ title, detail }) => (

@@ -21,7 +21,7 @@ export const problems: Problem[] = [
   {
     symptom: "The App Store said no",
     diagnosis:
-      "Often it’s account deletion, in-app purchases, permissions, or privacy details.",
+      "Often it’s account deletion, in‑app purchases, permissions, or privacy details.",
   },
   {
     symptom: "It was fast with ten users",

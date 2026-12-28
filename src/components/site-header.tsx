@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { navigation, site } from "@/content/site";
+import { site } from "@/content/site";
 import { BrandMark } from "./icons";
 import { MobileMenu } from "./mobile-menu";
+import { NavLinks } from "./nav-links";
 
 export function SiteHeader() {
   return (
@@ -14,20 +15,9 @@ export function SiteHeader() {
           <BrandMark className="size-7 shrink-0" />
           {site.name}
         </Link>
-        <div className="flex items-center gap-1 md:gap-8">
+        <div className="flex items-center gap-2 md:gap-6 lg:gap-8">
           <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex gap-5 text-small lg:gap-7">
-              {navigation.map(({ label, href }) => (
-                <li key={href}>
-                  <a
-                    href={href}
-                    className="inline-flex min-h-11 items-center text-muted transition-colors hover:text-ink"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <NavLinks />
           </nav>
           <a
             href="#contact"

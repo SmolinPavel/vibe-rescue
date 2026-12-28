@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { guidePath, guides } from "@/content/guides";
 import { navigation, site } from "@/content/site";
 import { BrandMark } from "./icons";
@@ -28,6 +29,12 @@ export function SiteFooter() {
             <p className="mt-6 text-small text-foam">
               © {new Date().getFullYear()} {site.owner.name}
             </p>
+            <Link
+              href={site.privacyPath}
+              className="inline-flex min-h-11 items-center text-small text-foam hover:text-white hover:underline"
+            >
+              Privacy
+            </Link>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-[auto_auto_auto] lg:gap-16">
             <FooterNav label="Overview" links={navigation} />

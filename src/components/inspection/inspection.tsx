@@ -69,9 +69,10 @@ export function Inspection() {
   }
 
   return (
+    // The minimum height fits the longest note, so the buttons stay put between steps.
     // On small screens the notes stick to the bottom while the app scrolls behind them. The
     // paired margins stop them from covering the top of the app.
-    <div className="mt-7 flex max-w-[66rem] flex-col lg:mt-8 lg:grid lg:grid-cols-[20rem_1fr] lg:rounded-xl lg:bg-deep lg:p-5">
+    <div className="mt-7 flex max-w-[66rem] flex-col lg:mt-8 lg:min-h-[40.5rem] lg:grid lg:grid-cols-[20rem_1fr] lg:rounded-xl lg:bg-deep lg:p-5">
       <div className="-mb-80 lg:mb-0">
         <TidepoolScreen
           selectedId={selectedId}
@@ -82,14 +83,14 @@ export function Inspection() {
       </div>
 
       <div className="surface-deep sticky bottom-3 z-20 mt-84 flex flex-col rounded-xl p-4 shadow-[0_12px_32px_rgb(16_50_56/0.35)] sm:p-6 lg:static lg:order-first lg:mt-0 lg:py-3 lg:pl-3 lg:pr-8 lg:shadow-none">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 max-lg:[@media(max-height:45rem)]:hidden">
           <Image
             src={face}
             alt=""
             sizes="2.25rem"
             className="size-8 rounded-full lg:size-9"
           />
-          <h3 className="grow font-medium">Pavel’s notes</h3>
+          <h3 className="grow font-medium">My notes</h3>
           <p className="text-small tabular-nums text-foam">{progress}</p>
         </div>
         <p role="status" className="sr-only">
@@ -115,7 +116,9 @@ export function Inspection() {
               Same app. Three fewer surprises for its customers.
             </p>
           )}
-          <div className="flex flex-wrap gap-3">
+          <div
+            className={`flex flex-wrap gap-3 ${allFixed ? "" : "lg:flex-nowrap lg:*:basis-0 lg:*:px-2"}`}
+          >
             <button
               ref={fixButtonRef}
               type="button"

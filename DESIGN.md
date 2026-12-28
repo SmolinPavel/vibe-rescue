@@ -31,6 +31,18 @@ typography:
     fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.035em"
+  guide-heading:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "3.75rem"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.035em"
+  subheading:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, 1.6vw + 1.1rem, 2.25rem)"
+    fontWeight: 600
+    lineHeight: 1.18
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "Geist, system-ui, sans-serif"
     fontSize: "clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem)"
@@ -52,7 +64,7 @@ typography:
     lineHeight: 1.5
   price:
     fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1.75rem"
+    fontSize: "2.25rem"
     fontWeight: 600
 rounded:
   control: "8px"
@@ -96,7 +108,7 @@ Warm paper and deep teal carry the page. Butter is the brand accent.
 
 One family, **Geist**, in two weights for headings and emphasis (600, 500) and one for reading (400). Hierarchy comes from size, tracking, and the step from ink to muted. Larger text gets tighter tracking.
 
-The tagline always sets as two lines. Body lines stay under 60 `ch`. Use the `heading`, `subheading` and `title` utilities, `text-lead`, and `text-small` rather than one-off sizes.
+The tagline always sets as two lines. Body lines stay near 50 `ch`, which is about 70 characters in Geist. Use the `heading`, `subheading` and `title` utilities, `text-lead`, and `text-small` rather than one-off sizes.
 
 ## Layout
 
@@ -114,11 +126,13 @@ Controls have 8px corners and panels 12px. The brand shape is a review marker, a
 
 - **Buttons:** solid ink on light, solid butter on deep, outlined for secondary actions. At least 44px tall. Buttons leading to the form use `site.callToAction`, shortened to "Get help" in the header below 64rem. The buttons in the services list also select that service.
 - **Links:** butter underline that takes the text color on hover.
-- **Rejection record:** a white panel on deep. A red marker opens it, a green check closes it, and both records share their rows so the same line sits side by side.
+- **Rejection record:** a white panel on deep. A red marker opens it, a green check closes it, the store's policy name is small print, and both records share their rows so the same line sits side by side.
 - **Services comparison:** four columns that share their rows from 64rem, two by two from 48rem, stacked below that.
 - **Example app:** supporting material, so it uses a `subheading` and stays narrower than the page. On large screens, notes list beside the app in one deep frame, with the open note expanded. Below 64rem only the open note shows, stuck to the bottom of the screen while the app scrolls behind it. Once a problem is fixed, moving on is the solid button and undoing is the quiet one.
 - **iPhone:** product screenshots sit in the `IPhone` component, which draws the body in CSS around the real screen.
-- **Form fields:** 1px control border, red border and a message with a way to recover on error.
+- **Form fields:** 1px control border, red border and a message with a way to recover on error. The message comes before the optional service choice.
+- **Form results:** a sent message replaces the form with a green check, the reply address, and the message itself. A failed one keeps the form and adds a red-bordered notice with other ways to send it.
+- **Menu:** from 48rem, a butter underline marks the section being read.
 - **Focus:** a 2px ring, ink on light surfaces and butter on deep ones.
 - **Motion:** only in response to the visitor: a marker resolves, a note opens, an arrow nudges. Reduced motion removes it.
 

@@ -26,8 +26,8 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-[33rem] text-lead text-muted lg:mt-7">
             I’m Pavel Smolin, a software engineer with 10+ years of experience.
-            I help founders turn AI-built prototypes into reliable,
-            production-ready apps.
+            If your app from Lovable, Cursor, or Replit is stuck, I’ll fix it
+            and help you launch it.
           </p>
           <div className="mt-8 flex flex-col gap-x-7 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-10">
             <ButtonLink href="#contact">{site.callToAction}</ButtonLink>

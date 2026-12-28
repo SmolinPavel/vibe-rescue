@@ -1,9 +1,8 @@
 type Rejection = {
   store: string;
-  /** What was being reviewed when the store said no. */
+  /** What was being reviewed, and the policy the store named. */
   submission: string;
   reason: string;
-  cause: string;
   response: string;
   result: string;
 };
@@ -12,21 +11,19 @@ type Rejection = {
 export const rejections: Rejection[] = [
   {
     store: "Google Play",
-    submission: "First public release, September 2026",
+    submission: "First public release, September 2026. Misleading Claims policy.",
     reason:
-      "Misleading Claims policy. The icon on the phone didn’t match the one in the store.",
-    cause:
-      "Android builds its icon from separate layers. I had replaced the main icon, but the layers were still the template’s.",
-    response: "Replaced the layers and resubmitted the same day.",
+      "The icon on the phone didn’t match the one in the store.",
+    response:
+      "Part of the Android icon was still the template’s. I replaced it and resubmitted the same day.",
     result: "Live the next day",
   },
   {
     store: "App Store",
-    submission: "An update, September 2026",
-    reason: "Guideline 2.1(b). A purchase failed on the reviewer’s iPad.",
-    cause:
-      "I traced that exact attempt in my logs. Everything on my side was in order, so I concluded the store’s test purchase system had failed.",
-    response: "Replied with the evidence and resubmitted the same build.",
+    submission: "An update, September 2026. Guideline 2.1(b).",
+    reason: "A purchase failed on the reviewer’s iPad.",
+    response:
+      "I traced that purchase in my logs and found nothing wrong on my side. I replied with the evidence and resubmitted the same build.",
     result: "Live, with no code changed",
   },
 ];
@@ -46,6 +43,6 @@ export const background = [
   {
     title: "What I work with",
     detail:
-      "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, React Native, Expo, AI agents, and Web3.",
+      "Apps from Cursor, Lovable, Replit, Claude Code, and Codex. My own tools include TypeScript, React, Next.js, Node.js, Supabase, and React Native.",
   },
 ] as const;
