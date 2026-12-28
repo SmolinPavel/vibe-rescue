@@ -1,6 +1,5 @@
 import Image from "next/image";
 import portrait from "@/assets/pavel-smolin.webp";
-import { proofPoints } from "@/content/background";
 import { formatPrice, lowestPrice } from "@/content/services";
 import { site } from "@/content/site";
 import { ButtonLink } from "./button-link";
@@ -47,29 +46,6 @@ export function Hero() {
           className="aspect-[6/5] w-full rounded-xl object-cover object-[0_18%] md:aspect-[4/5] md:object-[22%_50%]"
         />
       </div>
-
-      <ul className="mt-12 grid border-t border-line sm:grid-cols-3 sm:gap-x-8 md:mt-16">
-        {proofPoints.map(({ title, detail, href }) => (
-          <li
-            key={title}
-            className="border-b border-line py-5 sm:border-0 sm:pb-0 sm:pt-6"
-          >
-            <p className="font-semibold">
-              {href ? (
-                <a
-                  href={href}
-                  className="-my-2.5 inline-block py-2.5 underline decoration-butter decoration-2 underline-offset-[0.35em] transition-colors hover:decoration-current"
-                >
-                  {title}
-                </a>
-              ) : (
-                title
-              )}
-            </p>
-            <p className="mt-1 max-w-[34ch] text-small text-muted">{detail}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
