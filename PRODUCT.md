@@ -59,7 +59,7 @@ Constraints:
 - All website content is in English.
 - The brand name, prices, and service information must stay easy to edit.
 - The repository is public. It must never contain secrets.
-- The contact form collects name, email, and a description of the problem. It also lets visitors pick a service. A Cloudflare Pages Function (`functions/api/contact.ts`) emails it to Pavel through Resend. If sending fails, the form says so and offers the visitor's own email app or a copy option. It must not simulate a successful submission.
+- The contact form collects name, email, and a description of the problem. It also lets visitors pick a service. A Cloudflare Pages Function (`functions/api/contact.ts`) emails it to Pavel through Resend. If sending fails, the form says so and offers the visitor's own email app or a copy option. It must not simulate a successful submission. Cloudflare Turnstile checks for bots before anything is sent; it loads only when someone starts using the form.
 - The site is a static export on Cloudflare Pages. The production domain is `vibe-rescue.com`.
 - Cloudflare Web Analytics counts visits without cookies, so the site has no cookie banner. Adding anything that sets non-essential cookies would need one. Payments are a separate later stage. No database, authentication, or paid external services for now.
 

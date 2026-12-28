@@ -2,11 +2,14 @@
 //
 // Settings (Cloudflare Pages > Settings > Variables and secrets):
 //   RESEND_API_KEY  required
+//   TURNSTILE_SECRET_KEY  optional, turns the bot check on. The build then needs
+//                   NEXT_PUBLIC_TURNSTILE_SITE_KEY, or every message is refused.
 //   CONTACT_FROM    optional, a sender on a domain verified in Resend
 //   CONTACT_TO      optional, defaults to the address shown on the site
 import { services } from "../../src/content/services";
 import { site } from "../../src/content/site";
 import {
+  BOT_CHECK_TOKEN,
   composeEmail,
   HONEYPOT,
   UNDECIDED,
@@ -15,6 +18,7 @@ import {
 
 type Env = {
   RESEND_API_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
   CONTACT_FROM?: string;
   CONTACT_TO?: string;
 };
@@ -39,6 +43,41 @@ async function readFields(request: Request): Promise<Record<string, unknown>> {
 
 const asText = (value: unknown) =>
   typeof value === "string" ? value.trim() : "";
+
+/** Asks Turnstile whether the token is real. Each token is accepted once. */
+async function passesBotCheck(
+  token: string,
+  secret: string,
+  ip: string | null,
+): Promise<boolean> {
+  if (!token) return false;
+  try {
+    const response = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          secret,
+          response: token,
+          ...(ip && { remoteip: ip }),
+        }),
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
+    const result = (await response.json()) as {
+      success?: boolean;
+      "error-codes"?: string[];
+    };
+    if (!result.success) {
+      console.warn("Turnstile rejected a message", result["error-codes"]);
+    }
+    return result.success === true;
+  } catch (error) {
+    console.error("Could not reach Turnstile", error);
+    return false;
+  }
+}
 
 export async function onRequestPost({
   request,
@@ -79,6 +118,16 @@ export async function onRequestPost({
     return respond(422, "invalid");
   }
   if (!env.RESEND_API_KEY) return respond(503, "not_configured");
+  if (
+    env.TURNSTILE_SECRET_KEY &&
+    !(await passesBotCheck(
+      asText(fields[BOT_CHECK_TOKEN]),
+      env.TURNSTILE_SECRET_KEY,
+      request.headers.get("cf-connecting-ip"),
+    ))
+  ) {
+    return respond(403, "bot_check_failed");
+  }
 
   const service =
     services.find(({ name }) => name === fields.service)?.name ?? UNDECIDED;

@@ -18,6 +18,9 @@ export const UNDECIDED = "Not sure yet";
 /** Hidden field that people leave empty and simple bots fill in. */
 export const HONEYPOT = "fax_number";
 
+/** Carries the Turnstile token that `src/components/bot-check.tsx` gets. */
+export const BOT_CHECK_TOKEN = "bot_check_token";
+
 export function validateContact(values: ContactValues): ContactErrors {
   const errors: ContactErrors = {};
 
