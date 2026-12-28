@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import { Analytics } from "@/components/analytics";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -31,7 +30,6 @@ export default function RootLayout({
     >
       <body className="font-sans text-body antialiased">
         {children}
-        <Analytics />
       </body>
     </html>
   );
