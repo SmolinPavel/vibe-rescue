@@ -20,6 +20,16 @@ export const faqs = [
       "Take a backup first. Invite the person to each project instead of sharing passwords, and keep the code, domain, database, payments, and store listings in your own name. When the work is done, remove their access and replace any secret keys you shared. Do this with any engineer, me included.",
   },
   {
+    question: "Who can see my message and my code?",
+    answer:
+      "Only me. I read every message myself, and I’m the only one who looks at your code.",
+  },
+  {
+    question: "How long will it take?",
+    answer:
+      "It depends on your app, so I estimate the work first. Describe the problem and ask what yours would involve.",
+  },
+  {
     question: "What does “starting at” mean?",
     answer:
       "The listed price is the minimum. Fix My App costs more when the app has more integrations or serves more countries. Ship My App depends on the size and state of your code. Describe your app and ask what yours would cost.",
@@ -28,10 +38,5 @@ export const faqs = [
     question: "Can you guarantee the app stores will approve my app?",
     answer:
       "No. Apple and Google make that decision, and nobody can make it for them. I can help you prepare for the review and understand a rejection.",
-  },
-  {
-    question: "What if I don’t know which service I need?",
-    answer:
-      "Leave it on “Not sure yet” and describe the problem. If you’d rather talk it through, the consultation is the smallest way to start.",
   },
 ] as const;

@@ -15,8 +15,6 @@ export type Service = {
 
 export type ServiceGroup = {
   title: string;
-  /** Explains what the prices in this group mean. */
-  pricing: string;
   /** True when prices are a starting point rather than a fixed fee. */
   startingAt: boolean;
   services: Service[];
@@ -25,7 +23,6 @@ export type ServiceGroup = {
 export const serviceGroups: ServiceGroup[] = [
   {
     title: "Find out where you stand",
-    pricing: "Fixed prices. The amount listed is the fee.",
     startingAt: false,
     services: [
       {
@@ -49,7 +46,7 @@ export const serviceGroups: ServiceGroup[] = [
           "Can customers see each other’s data?",
           "Will it stay fast with more users?",
           "Is it safe to keep building on?",
-          "Architecture, code quality, performance, and production readiness",
+          "Are the architecture, code quality, and performance ready for production?",
         ],
         outcome:
           "For the part of the app we agree on: what’s solid, what’s risky, and what stands between you and launch.",
@@ -58,8 +55,6 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     title: "Get the work done",
-    pricing:
-      "Starting prices. The final price depends on the work involved.",
     startingAt: true,
     services: [
       {
@@ -87,6 +82,7 @@ export const serviceGroups: ServiceGroup[] = [
         ],
         outcome:
           "Your existing app prepared for real customers, and help getting it live.",
+        priceNote: "The size and state of your code affect the price.",
       },
     ],
   },
@@ -111,3 +107,6 @@ export const priceLabel = (startingAt: boolean) =>
 
 /** Hash that opens the contact form with a service already chosen. */
 export const serviceHash = (id: string) => `ask-${id}`;
+
+/** Stands for "Not sure yet" in the contact form's links. */
+export const UNDECIDED_ID = "undecided";

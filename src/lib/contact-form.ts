@@ -39,7 +39,9 @@ export function validateContact(values: ContactValues): ContactErrors {
 
   for (const field of contactFields) {
     if (values[field].trim().length > maxLengths[field]) {
-      errors[field] = `Keep this under ${maxLengths[field]} characters.`;
+      const limit = maxLengths[field].toLocaleString("en-US");
+      const length = values[field].trim().length.toLocaleString("en-US");
+      errors[field] = `Keep this to ${limit} characters. It has ${length} now.`;
     }
   }
 

@@ -42,6 +42,14 @@ Services and prices (source of truth: `src/content/services.ts`):
 
 Fix My App costs more when the app has more integrations or serves more countries (confirmed by Pavel).
 
+Confirmed by Pavel on 2026-12-28:
+
+- He replies to messages within an hour. The site says "usually".
+- He estimates the work first.
+- Only he sees clients' messages and code.
+
+Still open: how clients pay, and how long messages and code are kept.
+
 Pavel normally keeps the client’s existing code and repairs it rather than rebuilding from scratch (confirmed).
 
 Expertise: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, Supabase, React Native, Expo, AI agents and LLM-powered applications, Web3, blockchain, and wallet integrations.

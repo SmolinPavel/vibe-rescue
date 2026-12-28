@@ -76,7 +76,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             <h1 className="heading max-w-[20ch] lg:text-[3.75rem]">
               {guide.heading}
             </h1>
-            <p className="mt-6 max-w-[58ch] text-lead text-muted lg:mt-8">
+            <p className="mt-6 max-w-[48ch] text-lead text-muted lg:mt-8">
               {guide.intro}
             </p>
             <p className="mt-6 text-small text-muted">
@@ -97,7 +97,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               <h2 className="title max-w-[22ch]">{title}</h2>
               <div>
                 {paragraphs && (
-                  <div className="max-w-[60ch] space-y-4">
+                  <div className="max-w-[48ch] space-y-4">
                     {paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -111,7 +111,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
                         className="border-b border-line py-5 first:pt-0 last:border-0 last:pb-0 in-[.mt-4]:first:pt-5"
                       >
                         <h3 className="font-semibold">{item.title}</h3>
-                        <p className="mt-1.5 max-w-[60ch] text-muted">
+                        <p className="mt-1.5 max-w-[48ch] text-muted">
                           {item.body}
                         </p>
                       </li>

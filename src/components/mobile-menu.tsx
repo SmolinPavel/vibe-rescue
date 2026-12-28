@@ -29,7 +29,16 @@ export function MobileMenu() {
   }, [isOpen]);
 
   return (
-    <div ref={rootRef} className="-mr-2.5 md:hidden">
+    <div
+      ref={rootRef}
+      onBlur={({ relatedTarget }) => {
+        // Tabbing past the last link would leave the menu covering the page.
+        if (relatedTarget && !rootRef.current?.contains(relatedTarget)) {
+          setIsOpen(false);
+        }
+      }}
+      className="-mr-2.5 md:hidden"
+    >
       <button
         ref={buttonRef}
         type="button"

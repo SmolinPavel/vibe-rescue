@@ -4,6 +4,7 @@ import {
   serviceGroups,
   serviceHash,
   type Service,
+  UNDECIDED_ID,
 } from "@/content/services";
 import { ArrowIcon, PlusIcon } from "./icons";
 
@@ -19,9 +20,12 @@ export function Services() {
           Choose how far you want me to go
         </h2>
         <p className="mt-5 max-w-[48ch] text-lead text-muted">
-          Start with answers, or go straight to the hands-on work. Not sure
-          which fits? Describe the problem and we’ll work it out.
+          Start with answers, or go straight to the hands-on work. The
+          consultation is the smallest way to start.
         </p>
+        <a href={`#${serviceHash(UNDECIDED_ID)}`} className="text-link mt-3">
+          Not sure which fits? Describe the problem
+        </a>
 
         <div className="mt-10 grid gap-y-10 lg:mt-14 lg:grid-cols-4 lg:grid-rows-[repeat(6,auto)] lg:gap-y-0">
           {serviceGroups.map((group) => (
@@ -31,7 +35,6 @@ export function Services() {
             >
               <div className="pb-5 md:col-span-2 lg:row-start-1">
                 <h3 className="title">{group.title}</h3>
-                <p className="mt-1 text-small text-muted">{group.pricing}</p>
               </div>
               {group.services.map((service) => (
                 <ServiceColumn
@@ -55,7 +58,9 @@ function ServiceColumn({ service, startingAt }: ServiceColumnProps) {
   const askLabel = startingAt ? "Ask for a price" : "Ask about this";
 
   return (
-    <article className="grid gap-y-5 border border-line bg-white p-6 max-md:not-last:border-b-0 md:row-span-5 md:grid-rows-subgrid md:not-last:border-r-0 lg:row-start-2 lg:border-r-0 lg:in-[div:last-child]:last:border-r">
+    <article className={`grid gap-y-5 border border-line bg-white p-6 max-md:not-last:rounded-t-xl max-md:not-last:border-b-0 max-md:last:rounded-b-xl md:row-span-5 md:grid-rows-subgrid md:not-last:border-r-0 md:max-lg:not-last:rounded-l-xl md:max-lg:last:rounded-r-xl lg:row-start-2 ${
+        startingAt ? "lg:last:rounded-r-xl" : "lg:not-last:rounded-l-xl lg:border-r-0"
+      }`}>
       <div>
         <h4 className="text-lg font-semibold leading-snug tracking-tight">
           {service.name}

@@ -36,8 +36,8 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <TrackRecord />
         <Problems />
+        <TrackRecord />
         <Example />
         <Services />
         <Faq />
