@@ -8,6 +8,8 @@ const externalLinks = [
   { label: site.product.name, href: site.product.website },
   { label: "GitHub", href: site.owner.github },
   { label: "LinkedIn", href: site.owner.linkedin },
+  { label: "YouTube", href: site.owner.youtube },
+  site.launchPost,
 ];
 
 const guideLinks = guides.map(({ label, slug }) => ({

@@ -45,6 +45,8 @@ ${guides
 - [${owner.name}](${owner.website})
 - [LinkedIn](${owner.linkedin})
 - [GitHub](${owner.github})
+- [YouTube](${owner.youtube})
+- [${site.launchPost.label}](${site.launchPost.href}): the offer, the starting numbers, and three bugs to check for in your own app
 - [${product.name}](${product.website}): ${owner.name}’s own product, live on iOS, Android, and the web
 `;
 
