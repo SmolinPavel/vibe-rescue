@@ -11,6 +11,7 @@ import {
 } from "@/content/services";
 import { site } from "@/content/site";
 import {
+  BOT_CHECK_TOKEN,
   composeEmail,
   contactFields,
   HONEYPOT,
@@ -21,6 +22,7 @@ import {
   type ContactField,
   type ContactValues,
 } from "@/lib/contact-form";
+import { BotCheck, type BotCheckHandle } from "./bot-check";
 import { CheckIcon, MarkerIcon } from "./icons";
 
 const emptyForm: ContactValues = { name: "", email: "", message: "" };
@@ -105,6 +107,7 @@ export function ContactForm({ email }: { email: string }) {
   const resultRef = useRef<HTMLDivElement>(null);
   const sentTitleRef = useRef<HTMLHeadingElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const botCheckRef = useRef<BotCheckHandle>(null);
   const selectedService = services.find(({ name }) => name === service);
 
   useEffect(() => {
@@ -201,6 +204,7 @@ export function ContactForm({ email }: { email: string }) {
     setSendState("sending");
     setCopyState("idle");
     try {
+      const token = await botCheckRef.current?.getToken();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
@@ -211,6 +215,7 @@ export function ContactForm({ email }: { email: string }) {
           ...values,
           service,
           [HONEYPOT]: honeypotRef.current?.value ?? "",
+          [BOT_CHECK_TOKEN]: token ?? "",
         }),
       });
       const result = await response.json();
@@ -220,6 +225,7 @@ export function ContactForm({ email }: { email: string }) {
       setValues({ ...values, message: "" });
       setSendState("sent");
     } catch {
+      botCheckRef.current?.reset();
       setSendState("failed");
     }
   }
@@ -312,6 +318,7 @@ export function ContactForm({ email }: { email: string }) {
       action="/api/contact"
       noValidate
       onSubmit={handleSubmit}
+      onFocusCapture={() => botCheckRef.current?.start()}
       aria-labelledby="contact-title"
       className={`space-y-6 ${panel}`}
     >
@@ -391,6 +398,8 @@ export function ContactForm({ email }: { email: string }) {
           autoComplete="off"
         />
       </div>
+
+      <BotCheck ref={botCheckRef} />
 
       <div>
         <button

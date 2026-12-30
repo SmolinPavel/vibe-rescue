@@ -43,6 +43,15 @@ and secrets**. Redeploy after changing them.
 | `CONTACT_FROM`   | No       | Sender, on a domain verified in Resend. Defaults to `Vibe Rescue <contact@pavelsmolin.com>` |
 | `CONTACT_TO`     | No       | Recipient. Defaults to `email` in `src/content/site.ts` |
 
+To block bots, create a [Turnstile](https://developers.cloudflare.com/turnstile/)
+widget and set both of these together. With only the secret, every message is
+refused. With neither, the check is off.
+
+| Name                             | What it is                                  |
+| -------------------------------- | ------------------------------------------- |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Site key, stored as text and read at build time |
+| `TURNSTILE_SECRET_KEY`           | Secret key, stored as a secret              |
+
 To run the form locally, put them in `.dev.vars` (ignored by git), then
 `pnpm build && pnpm start`. `pnpm dev` doesn't run the function.
 
