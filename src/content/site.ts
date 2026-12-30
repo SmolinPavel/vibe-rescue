@@ -27,6 +27,14 @@ export const site = {
     website: "https://pavelsmolin.com",
     github: "https://github.com/SmolinPavel",
     linkedin: "https://www.linkedin.com/in/p-smolin/",
+    youtube: "https://www.youtube.com/@pavelsmolindev",
+    /** The same Person node as on pavelsmolin.com, so both sites describe one person. */
+    schemaId: "https://pavelsmolin.com/#person",
+  },
+  /** Pavel's post about starting Vibe Rescue. The launch video is embedded in it. */
+  launchPost: {
+    label: "Why I started this (post and video)",
+    href: "https://pavelsmolin.com/blog/vibe-rescue-experiment/",
   },
   product: {
     name: "Council AI Advisors",

@@ -39,16 +39,21 @@ export const homeJsonLd = {
       slogan: site.tagline,
       description: site.description,
       email: site.email,
-      founder: { "@id": id("pavel-smolin") },
+      founder: { "@id": site.owner.schemaId },
     },
     {
       "@type": "Person",
-      "@id": id("pavel-smolin"),
+      "@id": site.owner.schemaId,
       name: site.owner.name,
       jobTitle: "Software engineer",
       url: site.owner.website,
       image: `${site.url}${portrait.src}`,
-      sameAs: [site.owner.website, site.owner.linkedin, site.owner.github],
+      sameAs: [
+        site.owner.website,
+        site.owner.linkedin,
+        site.owner.github,
+        site.owner.youtube,
+      ],
       worksFor: { "@id": id("organization") },
     },
     ...services.map((service) => ({
@@ -92,7 +97,7 @@ export const guideJsonLd = (guide: Guide) => {
     dateModified: guide.updated,
     author: {
       "@type": "Person",
-      "@id": id("pavel-smolin"),
+      "@id": site.owner.schemaId,
       name: site.owner.name,
       url: site.owner.website,
     },
